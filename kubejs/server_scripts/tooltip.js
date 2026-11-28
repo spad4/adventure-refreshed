@@ -1,4 +1,5 @@
 const $ShapeMap = Java.loadClass("dev.tazer.clutternomore.shape.ShapeMap");
+const $BonemealableBlock = Java.loadClass('net.minecraft.world.level.block.BonemealableBlock')
 
 // CLIENT SCRIPT
 const ITEM_REGISTRY = Registry.of("item");
@@ -83,7 +84,7 @@ tooltips.push({
     expanded: "plant",
 });
 tooltips.push({
-    condition: (item) => item.block?.hasTag("advref:bonemealable"),
+    condition: (item) => item.block && item.block instanceof $BonemealableBlock,
     icon: "\uE003",
     expanded: "bonemeal",
 });
