@@ -48,6 +48,23 @@
 		[types.leaves_type.spawn]
 			date = true
 
+		[types.cake.bountifulfares]
+			coconut_cake = true
+			cocoa_cake = true
+			sponge_cake = true
+
+		[types.cake.dungeonsdelight]
+			monster_cake = true
+
+		[types.cake.nomansland]
+			fruit_cake = true
+
+		[types.lantern.bountifulfares]
+			feldspar_lantern = true
+
+		[types.lantern.dungeonsdelight]
+			living_lantern = true
+
 		[entries.wood_type.another_furniture]
 			drawer = true
 			table = true

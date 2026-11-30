@@ -32,6 +32,9 @@ StartupEvents.registry("item", event => {
     // because game crashes if i provide them here :(
     event.create("canvas_backpack").texture("kubejs:item/canvas_backpack").maxStackSize(1);
     event.create("botanists_bundle").texture("kubejs:item/botanists_bundle").maxStackSize(1).displayName("Botanist's Bundle");
+    
+    event.create("corn_flour").texture("kubejs:item/corn_flour").maxStackSize(64).displayName("Corn Flour");
+    event.create("agar").texture("kubejs:item/agar").maxStackSize(64).displayName("Agar");
 
     createCopperCupItem("leek_stew_cup", 3, 1.2, "bountifulfares:enrichment", FORTYFIVE_SECONDS, 0);
     createCopperCupItem("fish_stew_cup", 5, 1.2, "bountifulfares:restoration", FORTYFIVE_SECONDS, 0);

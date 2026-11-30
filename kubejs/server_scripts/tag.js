@@ -99,6 +99,14 @@ ServerEvents.tags("item", event => {
         "spawn:big_snail_shell",
         "spawn:red_algae_block",
         "spawn:mucus_block",
+        "culturaldelights:avocado_crate",
+        "culturaldelights:cucumber_crate",
+        "culturaldelights:pickle_crate",
+        "culturaldelights:corn_cob_crate",
+        "culturaldelights:eggplant_crate",
+        "culturaldelights:white_eggplant_crate",
+        "culturaldelights:bean_crate",
+        "culturaldelights:bean_bag",
     ]);
     event.add("c:foods/tree_fruits", [
         "minecraft:apple",
@@ -221,6 +229,33 @@ ServerEvents.tags("item", event => {
         "spawn:date_cookie",
         "bountifulfares:walnut_cookie",
         "bountifulfares:artisan_cookie",
+    ])
+    event.add("advref:gelatinous", [
+        "minecraft:slime_ball",
+        "kubejs:agar"
+    ]);
+    event.add("c:drinks/milk", [
+        "bountifulfares:coconut_milk"
+    ])
+    event.add("advref:wheat_grain", [
+        "minecraft:wheat",
+        "bountifulfares:flour",
+    ])
+    event.add("advref:flour", [
+        "bountifulfares:flour",
+        "kubejs:corn_flour",
+    ])
+    event.add("advref:carrots", [
+        "minecraft:carrot",
+        "minersdelight:cave_carrot"
+    ])
+    event.add("advref:whole_raw_squid", [
+        "minersdelight:squid",
+        "minersdelight:glow_squid"
+    ])
+    event.add("advref:citrus", [
+        "bountifulfares:orange",
+        "bountifulfares:lemon"
     ])
     event.remove("zipline:attachment", "#minecraft:hoes");
 });
@@ -399,6 +434,9 @@ ServerEvents.tags("block", event => {
         "nomansland:solar_tile_stairs",
         "nomansland:solar_tile_slab",
     ]);
+    event.add("coolrain:fabric_rain_blocks", [
+        "#supplementaries:awnings"
+    ])
     event.add("bountifulfares:trellises", [
         "bountifulfares:trellis",
         "bountifulfares:spruce_trellis",

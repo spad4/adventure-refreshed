@@ -1,4 +1,10 @@
 const TEN_SECONDS = 200; // in ticks
+const TWENTY_SECONDS = 400; // in ticks
+const AGING_TEMP = {
+    HOT: "hot",
+    COLD: "cold",
+    NORMAL: "normal"
+}
 
 const REMOVE_ALL = [
     "#handcrafted:trophies"
@@ -40,10 +46,18 @@ const REMOVE_CRAFTING_SHAPELESS = [
     "bountifulfares:coconut_half",
     "supplementaries:lumisene_bucket",
     "supplementaries:lumisene_bottle",
+    "minecraft:cookie",
+    "farmersdelight:sweet_berry_cookie",
+    "farmersdelight:honey_cookie",
+    "farmersdelight:honey_glazed_ham_block",
+    "spawn:clam_chowder"
 ];
 
 const REMOVE_CRAFTING_SHAPED = [
-    "minecraft:bread"
+    "minecraft:bread",
+    "minecraft:cookie",
+    "minecraft:cake",
+    "nomansland:fruit_cake",
 ];
 
 const REMOVE_COOKING_POT = [
@@ -119,6 +133,40 @@ ServerEvents.recipes(event => {
         })
     }
 
+    const addAging = (output, amount, ingredients, time, temperature, container) => {
+        let recipe = {
+            type: "culturaldelights:aging",
+            ingredients: ingredients.map(itemToObject),
+            result: {
+                id: output,
+                count: amount
+            },
+            cooktime: time
+        }
+        if (temperature != AGING_TEMP.NORMAL) {
+            recipe.temperature = temperature;
+        }
+        if (container) {
+            recipe.container = {
+                item: container
+            }
+        }
+        event.custom(recipe);
+    }
+
+    const addBaking = (output, amount, ingredients, time) => {
+        let recipe = {
+            type: "culturaldelights:baking",
+            ingredients: ingredients.map(itemToObject),
+            result: {
+                id: output,
+                count: amount
+            },
+            cooktime: time
+        }
+        event.custom(recipe);
+    }
+
     const addCuttingSimple = (output, input, amount, tool) => {
         const ingredientObject = [itemToObject(input),]
         const toolObject = [itemToObject(tool),]
@@ -156,6 +204,17 @@ ServerEvents.recipes(event => {
         event.remove({ output: output })
         addCooking(output, ingredients, amount, container, time)
     }
+
+    const replaceWithBaking = (output, amount, ingredients, time) => {
+        event.remove({ output: output })
+        addBaking(output, amount, ingredients, time)
+    }
+
+    const replaceWithAging = (output, amount, ingredients, time, temperature, container) => {
+        event.remove({ output: output })
+        addAging(output, amount, ingredients, time, temperature, container)
+    }
+
     const replaceShapelessWithCooking = (output, ingredients, amount, container, time) => {
         event.remove({ output: output, type: "minecraft:crafting_shapeless" })
         addCooking(output, ingredients, amount, container, time)
@@ -185,9 +244,13 @@ ServerEvents.recipes(event => {
         event.remove({ output: item, type: "farmersdelight:cooking" })
     });
 
-    REPLACE_WHEAT_WITH_FLOUR.forEach(item => {
-        replaceInput(item, "minecraft:wheat", "bountifulfares:flour")
-    });
+    // REPLACE_WHEAT_WITH_FLOUR.forEach(item => {
+    //     replaceInput(item, "minecraft:wheat", "bountifulfares:flour")
+    // });
+
+    // event.replaceInput({input: "dungeonsdelight:gritty_flesh"}, "dungeonsdelight:gritty_flesh", "dungeondelight:rotten_tripe")
+    // event.replaceInput({input: "dungeonsdelight:brined_flesh"}, "dungeonsdelight:brined_flesh", "dungeondelight:rotten_tripe")
+    // event.replaceInput({input: "#dungeonsdelight:fleshes"}, "#dungeonsdelight:fleshes", "dungeondelight:rotten_tripe")
 
     /** Blast Furnace Scrapping
      *  1 Tool -> 4 Nuggets * Ingot Count
@@ -492,6 +555,120 @@ ServerEvents.recipes(event => {
     sliceCrafting("bountifulfares:hoary_pie", "delightful_fares:hoary_pie_slice", 4);
 
     /**
+     * Cultural Delights Integration
+     */
+
+    replaceWithCooking("culturaldelights:lemonade",[
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+        "minecraft:sugar"
+    ], 1, "minecraft:glass_bottle", TWENTY_SECONDS);
+
+    replaceWithAging("culturaldelights:lemon_liqueur", 1, [
+        "minecraft:water_bucket",
+        "minecraft:potato",
+        "minecraft:sugar",
+        "minecraft:brown_mushroom",
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL, "minecraft:glass_bottle");
+
+    replaceWithAging("culturaldelights:mojito", 1, [
+        "culturaldelights:rum",
+        "nomansland:wild_mint",
+        "minecraft:sugar",
+        "minecraft:ice",
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+    ], TEN_SECONDS, AGING_TEMP.COLD, "minecraft:glass_bottle");
+
+    replaceWithAging("culturaldelights:margarita", 1, [
+        "culturaldelights:tequila",
+        "culturaldelights:lemon_liqueur",
+        "culturaldelights:salt",
+        "minecraft:ice",
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+    ], TEN_SECONDS, AGING_TEMP.COLD, "minecraft:glass_bottle");
+
+    replaceWithAging("culturaldelights:cola", 1, [
+        "minecraft:water_bucket",
+        "minecraft:ice",
+        "culturaldelights:cinnamon",
+        "culturaldelights:cinnamon",
+        "minecraft:sugar",
+        "bountifulfares:lemon",
+    ], TEN_SECONDS, AGING_TEMP.COLD, "minecraft:glass_bottle");
+
+    replaceWithBaking("culturaldelights:lemon_muffin", 1, [
+        "bountifulfares:flour",
+        "bountifulfares:lemon",
+        "minecraft:sugar",
+        "culturaldelights:salt",
+        "minecraft:poppy",
+    ], TEN_SECONDS)
+
+    editShapeless("culturaldelights:calamari_roll", 2, [
+        "minecraft:dried_kelp",
+        "farmersdelight:cooked_rice",
+        "minersdelight:tentacles",
+        "minersdelight:tentacles",
+    ])
+    
+    editShapeless("culturaldelights:cooking_oil", 1, [
+        "spawn:sunflower_seeds",
+        "spawn:sunflower_seeds",
+        "spawn:sunflower_seeds",
+        "spawn:sunflower_seeds",
+    ])
+
+    replaceWithCooking("culturaldelights:cinnamon_mint_curry", [
+        "culturaldelights:cinnamon",
+        "nomansland:wild_mint",
+        "farmersdelight:rice",
+        "culturaldelights:corn_cob",
+        "#c:foods/raw_chicken",
+        "#c:drinks/milk",
+    ], 1, "minecraft:bowl", TEN_SECONDS)
+
+    addCooking("culturaldelights:cinnamon_mint_curry", [
+        "culturaldelights:cinnamon",
+        "nomansland:wild_mint",
+        "farmersdelight:rice",
+        "culturaldelights:corn_cob",
+        "culturaldelights:tofu",
+        "#c:drinks/milk",
+    ], 1, "minecraft:bowl", TEN_SECONDS);
+
+    editShapeless("culturaldelights:marshmallow", 4, [
+        "#c:eggs",
+        "minecraft:sugar",
+        "minecraft:sugar",
+        "#advref:gelatinous",
+    ])
+
+    replaceWithCooking("culturaldelights:popcorn_bucket", [
+        "culturaldelights:corn_kernels",
+        "culturaldelights:corn_kernels",
+        "culturaldelights:corn_kernels",
+        "culturaldelights:corn_kernels",
+        "culturaldelights:butter",
+        "culturaldelights:salt",
+    ], 1, "minecraft:bucket", TEN_SECONDS)
+
+    addCuttingSimple("culturaldelights:rustic_loaf_slice", "bountifulfares:artisan_bread", 7, "#c:tools/knife")
+
+    addShapeless("bountifulfares:artisan_bread", 1, [
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+        "culturaldelights:rustic_loaf_slice",
+    ])
+
+    /**
      * Delightful Fares Tea Recipes
      * 1 Tea Ingredient -> 2 Tea Ingredients
      */
@@ -571,178 +748,437 @@ ServerEvents.recipes(event => {
     addShellCase("red")
     addShellCase("purple")
 
+    /** 
+     * Cultural Delights Baking Parity
+    */
 
-    /**
-     * Bountiful Fares, No Man's Land Recipes
-     * Tarts, Pies -> Pie Crust
-     */
+    event.remove({type:"culturaldelights:baking", output:"minecraft:cake"})
+    addBaking("minecraft:cake", 1, [
+        "#c:drinks/milk",
+        "minecraft:sweet_berries",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "minecraft:sugar",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+    ], TWENTY_SECONDS)
+    
+    addBaking("nomansland:fruit_cake", 1, [
+        "minecraft:sweet_berries",
+        "minecraft:apple",
+        "nomansland:pear",
+        "#c:drinks/milk",
+        "#c:eggs",
+        "#c:drinks/milk",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+    ], TWENTY_SECONDS)
 
-    editOutputShaped("bountifulfares:passion_fruit_tart", 1,
-        [
-            "FFF",
-            "SMS",
-            "ECE",
-        ],
-        {
-            F: "bountifulfares:passion_fruit",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            M: "#c:drinks/milk",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:elderberry_tart", 1,
-        [
-            "FFF",
-            "SMS",
-            "ECE",
-        ],
-        {
-            F: "bountifulfares:elderberries",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            M: "#c:drinks/milk",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:lapisberry_tart", 1,
-        [
-            "FFF",
-            "SMS",
-            "ECE",
-        ],
-        {
-            F: "bountifulfares:lapisberries",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            M: "#c:drinks/milk",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:glow_berry_tart", 1,
-        [
-            "FFF",
-            "SMS",
-            "ECE",
-        ],
-        {
-            F: "minecraft:glow_berries",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            M: "#c:drinks/milk",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:sweet_berry_tart", 1,
-        [
-            "FFF",
-            "SMS",
-            "ECE",
-        ],
-        {
-            F: "minecraft:sweet_berries",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            M: "#c:drinks/milk",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:orange_pie", 1,
-        [
-            "RRR",
-            "FFF",
-            "SCS",
-        ],
-        {
-            F: "bountifulfares:orange",
-            S: "minecraft:sugar",
-            R: "bountifulfares:flour",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:lemon_pie", 1,
-        [
-            "RRR",
-            "FFF",
-            "SCS",
-        ],
-        {
-            F: "bountifulfares:lemon",
-            S: "minecraft:sugar",
-            R: "bountifulfares:flour",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:plum_pie", 1,
-        [
-            "RRR",
-            "FFF",
-            "SCS",
-        ],
-        {
-            F: "bountifulfares:plum",
-            S: "minecraft:sugar",
-            R: "bountifulfares:flour",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:hoary_pie", 1,
-        [
-            "RRR",
-            "FFF",
-            "SCS",
-        ],
-        {
-            F: "bountifulfares:hoary_apple",
-            S: "minecraft:sugar",
-            R: "bountifulfares:flour",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("bountifulfares:melon_pie", 1,
-        [
-            "FFF",
-            "SES",
-            " C ",
-        ],
-        {
-            F: "minecraft:melon_slice",
-            S: "minecraft:sugar",
-            E: "bountifulfares:citrus_essence",
-            C: "farmersdelight:pie_crust",
-        }
-    );
-    editOutputShaped("nomansland:pear_cobbler", 1,
-        [
-            "FFF",
-            "SES",
-            "WCW",
-        ],
-        {
-            F: "nomansland:pear",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            C: "farmersdelight:pie_crust",
-            W: "nomansland:walnuts",
-        }
-    );
-    editOutputShaped("minecraft:pumpkin_pie", 1,
-        [
-            "PEP",
-            "PSP",
-            " C ",
-        ],
-        {
-            P: "farmersdelight:pumpkin_slice",
-            S: "minecraft:sugar",
-            E: "minecraft:egg",
-            C: "farmersdelight:pie_crust",
-        }
-    );
+    replaceWithBaking("minecraft:pumpkin_pie", 1, [
+        "farmersdelight:pumpkin_slice",
+        "farmersdelight:pumpkin_slice",
+        "farmersdelight:pumpkin_slice",
+        "#c:eggs",
+        "minecraft:sugar",
+        "farmersdelight:pumpkin_slice",
+        "farmersdelight:pie_crust",
+    ], TWENTY_SECONDS);
+    
+    editShapeless("supplementaries:pancake", 3, [
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "#c:eggs",
+        "#advref:flour"
+    ])
+
+    addBaking("nomansland:pear_cobbler", 1, [
+        "nomansland:pear",
+        "nomansland:pear",
+        "nomansland:pear",
+        "minecraft:sugar",
+        "#c:eggs",
+        "minecraft:sugar",
+        "nomansland:walnuts",
+        "farmersdelight:pie_crust",
+        "nomansland:walnuts",
+    ], TWENTY_SECONDS)
+
+    editShapeless("minersdelight:vegan_wrap", 1, [
+        "culturaldelights:tortilla",
+        "farmersdelight:onion",
+        "#minersdelight:baked_cave_carrot",
+    ])
+
+    replaceWithBaking("minersdelight:fake_meatloaf", 1, [
+        "#minersdelight:baked_cave_carrot",
+        "#minersdelight:baked_cave_carrot",
+        "minecraft:carrot",
+        "bountifulfares:flour",
+        "#c:eggs",
+        "farmersdelight:onion",
+        "minecraft:bowl"
+    ], TWENTY_SECONDS)
+
+    replaceWithBaking("minersdelight:stuffed_squid", 1, [
+        "#c:foods/squid",
+        "farmersdelight:rice",
+        "farmersdelight:rice",
+        "#advref:carrots",
+        "#c:eggs",
+        "farmersdelight:onion",
+        "minecraft:bowl",
+    ], TWENTY_SECONDS)
+
+    replaceWithBaking("farmersdelight:baked_cod_stew", 1, [
+        "#c:foods/raw_cod",
+        "minecraft:potato",
+        "#c:eggs",
+        "farmersdelight:tomato",
+        "minecraft:bowl"
+    ], TEN_SECONDS)
+    
+    replaceWithBaking("bountifulfares:artisan_bread", 1, [
+        "#c:eggs",
+        "bountifulfares:flour",
+        "bountifulfares:flour",
+        "bountifulfares:flour",
+        "bountifulfares:flour",
+        "culturaldelights:salt",
+    ])
+    replaceWithBaking("bountifulfares:walnut_cookie", 4, [
+        "nomansland:walnuts",
+        "farmersdelight:wheat_dough",
+        "minecraft:sugar",
+    ], TEN_SECONDS)
+    replaceWithBaking("bountifulfares:artisan_cookie", 4, [
+        "bountifulfares:elderberries",
+        "farmersdelight:wheat_dough",
+        "minecraft:sugar",
+    ], TEN_SECONDS)
+
+    replaceWithBaking("bountifulfares:passion_fruit_tart", 1, [
+        "bountifulfares:passion_fruit",
+        "bountifulfares:passion_fruit",
+        "bountifulfares:passion_fruit",
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "farmersdelight:pie_crust",
+        "#c:eggs",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:elderberry_tart", 1, [
+        "bountifulfares:elderberries",
+        "bountifulfares:elderberries",
+        "bountifulfares:elderberries",
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "farmersdelight:pie_crust",
+        "#c:eggs",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:glow_berry_tart", 1, [
+        "minecraft:glow_berries",
+        "minecraft:glow_berries",
+        "minecraft:glow_berries",
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "farmersdelight:pie_crust",
+        "#c:eggs",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:sweet_berry_tart", 1, [
+        "minecraft:sweet_berries",
+        "minecraft:sweet_berries",
+        "minecraft:sweet_berries",
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "farmersdelight:pie_crust",
+        "#c:eggs",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:lapisberry_tart", 1, [
+        "bountifulfares:lapisberries",
+        "bountifulfares:lapisberries",
+        "bountifulfares:lapisberries",
+        "minecraft:sugar",
+        "#c:drinks/milk",
+        "minecraft:sugar",
+        "#c:eggs",
+        "farmersdelight:pie_crust",
+        "#c:eggs",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:cocoa_cake", 1, [
+        "#c:drinks/milk",
+        "#c:drinks/milk",
+        "#c:drinks/milk",
+        "minecraft:cocoa_beans",
+        "#c:eggs",
+        "minecraft:cocoa_beans",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:coconut_cake", 1, [
+        "bountifulfares:coconut_half",
+        "bountifulfares:coconut_half",
+        "bountifulfares:coconut_half",
+        "minecraft:sugar",
+        "#c:eggs",
+        "minecraft:sugar",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:melon_pie", 1, [
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:melon_slice",
+        "minecraft:sugar",
+        "bountifulfares:citrus_essence",
+        "minecraft:sugar",
+        "farmersdelight:pie_crust",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:orange_pie", 1, [
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "bountifulfares:orange",
+        "bountifulfares:orange",
+        "bountifulfares:orange",
+        "minecraft:sugar",
+        "farmersdelight:pie_crust",
+        "minecraft:sugar",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:lemon_pie", 1, [
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+        "bountifulfares:lemon",
+        "minecraft:sugar",
+        "farmersdelight:pie_crust",
+        "minecraft:sugar",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:plum_pie", 1, [
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "bountifulfares:plum",
+        "bountifulfares:plum",
+        "bountifulfares:plum",
+        "minecraft:sugar",
+        "farmersdelight:pie_crust",
+        "minecraft:sugar",
+    ], TWENTY_SECONDS)
+    replaceWithBaking("bountifulfares:hoary_pie", 1, [
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "#advref:wheat_grain",
+        "bountifulfares:hoary_apple",
+        "bountifulfares:hoary_apple",
+        "bountifulfares:hoary_apple",
+        "minecraft:sugar",
+        "farmersdelight:pie_crust",
+        "minecraft:sugar",
+    ], TWENTY_SECONDS);
+
+    editShapeless("spawn:tuna_sandwich", 1, [
+        "#c:foods/bread",
+        "spawn:cooked_tuna_chunk",
+        "#c:crops/cabbage",
+        "#c:crops/cabbage",
+    ])
+
+    replaceWithBaking("spawn:date_cookie", 4, [
+        "spawn:dates",
+        "farmersdelight:wheat_dough",
+        "minecraft:sugar"
+    ], TEN_SECONDS)
+    addBaking("spawn:date_cookie", 4, [
+        "spawn:dates",
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:sugar"
+    ], TEN_SECONDS)
+    replaceWithBaking("minersdelight:bat_cookie", 8, [
+        "minersdelight:smoked_bat_wing",
+        "farmersdelight:wheat_dough",
+        "minecraft:sugar"
+    ], TEN_SECONDS)
+    addBaking("minersdelight:bat_cookie", 8, [
+        "minersdelight:smoked_bat_wing",
+        "minecraft:wheat",
+        "minecraft:wheat",
+        "minecraft:sugar"
+    ], TEN_SECONDS)
+
+    addBaking("nomansland:horse_steak", 3, [
+        "nomansland:raw_horse",
+        "nomansland:raw_horse",
+        "nomansland:raw_horse",
+    ], TEN_SECONDS)
+    addBaking("nomansdelight:cooked_horse_cuts", 3, [
+        "nomansdelight:horse_cuts",
+        "nomansdelight:horse_cuts",
+        "nomansdelight:horse_cuts",
+    ], TEN_SECONDS)
+    addBaking("nomansland:cooked_venison", 3, [
+        "nomansland:raw_venison",
+        "nomansland:raw_venison",
+        "nomansland:raw_venison",
+    ], TEN_SECONDS)
+    addBaking("nomansdelight:cooked_venison_chop", 3, [
+        "nomansdelight:venison_chop",
+        "nomansdelight:venison_chop",
+        "nomansdelight:venison_chop",
+    ], TEN_SECONDS)
+    addBaking("nomansland:cooked_billhook_bass", 3, [
+        "nomansland:billhook_bass",
+        "nomansland:billhook_bass",
+        "nomansland:billhook_bass",
+    ], TEN_SECONDS)
+    addBaking("nomansdelight:cooked_billhook_bass_slice", 3, [
+        "nomansdelight:billhook_bass_slice",
+        "nomansdelight:billhook_bass_slice",
+        "nomansdelight:billhook_bass_slice",
+    ], TEN_SECONDS)
+    addBaking("nomansland:cooked_frog_leg", 3, [
+        "nomansland:frog_leg",
+        "nomansland:frog_leg",
+        "nomansland:frog_leg",
+    ], TEN_SECONDS)
+    addBaking("minersdelight:baked_tentacles", 3, [
+        "minersdelight:tentacles",
+        "minersdelight:tentacles",
+        "minersdelight:tentacles",
+    ], TEN_SECONDS)
+    addBaking("minersdelight:baked_squid", 3, [
+        "#advref:whole_raw_squid",
+        "#advref:whole_raw_squid",
+        "#advref:whole_raw_squid",
+    ], TEN_SECONDS)
+    addBaking("minersdelight:baked_cave_carrot", 3, [
+        "minersdelight:cave_carrot",
+        "minersdelight:cave_carrot",
+        "minersdelight:cave_carrot",
+    ], TEN_SECONDS)
+    addBaking("dungeonsdelight:cooked_snifferwurst", 3, [
+        "dungeonsdelight:snifferwurst",
+        "dungeonsdelight:snifferwurst",
+        "dungeonsdelight:snifferwurst",
+    ], TEN_SECONDS)
+    addBaking("spawn:cooked_tuna_chunk", 3, [
+        "spawn:tuna_chunk",
+        "spawn:tuna_chunk",
+        "spawn:tuna_chunk",
+    ], TEN_SECONDS)
+    addBaking("spawn:cooked_tuna_slice", 3, [
+        "spawn:tuna_slice",
+        "spawn:tuna_slice",
+        "spawn:tuna_slice",
+    ], TEN_SECONDS)
+    addBaking("farmersdelight:cooked_salmon_slice", 3, [
+        "farmersdelight:salmon_slice",
+        "farmersdelight:salmon_slice",
+        "farmersdelight:salmon_slice",
+    ], TEN_SECONDS)
+
+    event.remove({type:"culturaldelights:baking", input: "farmersdelight:salmon_slice", output: "farmersdelight:cooked_cod_slice"})
+
+    replaceWithAging("bountifulfares:apple_cider_jar", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "minecraft:apple",
+        "culturaldelights:cinnamon",
+        "minecraft:sugar"
+    ], TEN_SECONDS, AGING_TEMP.HOT, "bountifulfares:jar")
+    
+    replaceWithAging("bountifulfares:plum_cider_jar", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:plum",
+        "bountifulfares:citrus_essence",
+        "minecraft:sugar"
+    ], TEN_SECONDS, AGING_TEMP.HOT, "bountifulfares:jar")
+    
+    replaceWithAging("bountifulfares:hoary_cider_jar", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:hoary_apple",
+        "bountifulfares:citrus_essence",
+        "culturaldelights:cinnamon"
+    ], TEN_SECONDS, AGING_TEMP.HOT, "bountifulfares:jar")
+
+    replaceWithAging("bountifulfares:pickled_spongekin", 4, [
+        "bountifulfares:spongekin_slice",
+        "bountifulfares:spongekin_slice",
+        "culturaldelights:vinegar",
+        "culturaldelights:salt",
+    ], TEN_SECONDS, AGING_TEMP.HOT)
+
+    replaceWithAging("bountifulfares:pickled_beetroot", 2, [
+        "minecraft:beetroot",
+        "minecraft:sugar",
+        "culturaldelights:vinegar",
+        "culturaldelights:salt",
+    ], TEN_SECONDS, AGING_TEMP.HOT)
+
+    replaceWithAging("bountifulfares:elderberry_wine_bottle", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:elderberries",
+        "minecraft:brown_mushroom",
+        "minecraft:sugar",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL, "minecraft:glass_bottle")
+
+    replaceWithAging("bountifulfares:lapisberry_wine_bottle", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:lapisberries",
+        "minecraft:brown_mushroom",
+        "minecraft:sugar",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL, "minecraft:glass_bottle")
+
+    replaceWithAging("bountifulfares:citrus_essence", 4, [
+        "#advref:citrus",
+        "#advref:citrus",
+        "culturaldelights:vodka",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL)
+
+    replaceWithAging("bountifulfares:coconut_milk_bottle", 2, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:coconut_half",
+        "bountifulfares:coconut_half",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL, "minecraft:glass_bottle")
+
+    replaceWithAging("nomansland:maple_mead_bottle", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "nomansland:maple_syrup_bottle",
+        "minecraft:brown_mushroom",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL, "minecraft:glass_bottle")
+
+    replaceWithAging("delightful_fares:fermented_tea_leaves", 1, [
+        "#bountifulfares:fermentation_water_sources",
+        "bountifulfares:dried_tea_leaves",
+        "bountifulfares:dried_tea_leaves",
+        "bountifulfares:dried_tea_leaves",
+        "bountifulfares:dried_tea_leaves",
+    ], TEN_SECONDS, AGING_TEMP.NORMAL)
 
     /**
      * Misc Changes
-     */
+    */
+   
+   addShapeless("minersdelight:cave_hamburger", 1, [
+       "#c:foods/bread",
+       "minersdelight:vegan_patty",
+       "farmersdelight:onion",
+       "#c:foods/bat_wing",
+    ])
+    event.remove({output:"supplementaries:candy"})
 
     event.remove({ type: "farmersdelight:dough" }); // dough from water bucket has a special recipe...
     event.remove({ mod: "spawn", input: "spawn:shell_fragments", output: "minecraft:bone_meal" });
@@ -781,37 +1217,15 @@ ServerEvents.recipes(event => {
         "bountifulfares:flour",
         "bountifulfares:flour"
     ]);
-    editShapeless("bountifulfares:artisan_bread", 1, [
-        "minecraft:egg",
-        "bountifulfares:flour",
-        "bountifulfares:flour",
-        "bountifulfares:flour",
-        "bountifulfares:flour"
-    ]);
     editShapeless("farmersdelight:pie_crust", 1,
         [
             "#c:drinks/milk",
-            "minecraft:egg",
+            "#c:eggs",
             "bountifulfares:flour",
             "bountifulfares:flour",
             "bountifulfares:flour",
             "bountifulfares:flour"
         ]
-    );
-    editOutputShaped("nomansland:fruit_cake", 1,
-        [
-            "PBA",
-            "FEF",
-            "RRR",
-        ],
-        {
-            F: "#c:drinks/milk",
-            P: "nomansland:pear",
-            B: "minecraft:sweet_berries",
-            A: "minecraft:apple",
-            E: "minecraft:egg",
-            R: "bountifulfares:flour",
-        }
     );
     editOutputShaped("nomansdelight:pesto_pizza", 1,
         [
@@ -1073,7 +1487,22 @@ ServerEvents.recipes(event => {
         "nomansland:pine_nuts",
         "nomansland:walnuts"
     ]);
-    editShapelessByInput("minersdelight:gossypium", "minecraft:string", 1, ["minersdelight:gossypium"])
+    editShaped("nomansdelight:smore", 1, [
+        "H",
+        "M",
+        "H"
+    ], {
+        H: "nomansland:hardtack",
+        M: "culturaldelights:marshmallow"
+    })
+    replaceWithCooking("bountifulfares:bountiful_stew", [
+        "minecraft:cooked_porkchop",
+        "minecraft:carrot",
+        "culturaldelights:corn_cob",
+    ], 1, "minecraft:bowl", TEN_SECONDS)
+    
 
+    editShapelessByInput("minersdelight:gossypium", "minecraft:string", 1, ["minersdelight:gossypium"])
+    addMilling("kubejs:corn_flour", "culturaldelights:corn_cob", 2);
     event.remove({ input: "minecraft:waxed_copper_block", output: "minecraft:copper_ingot" });
 })

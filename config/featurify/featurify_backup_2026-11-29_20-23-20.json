@@ -1,16 +1,24 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-11-20_12-59-53",
+  "config_datetime": "2026-11-28_00-30-13",
   "global": {
     "disable_all_placed_features": false
   },
   "placed_features": [
+    {
+      "name": "minecraft:brown_mushroom_normal",
+      "is_disabled": true
+    },
     {
       "name": "minecraft:ore_diamond",
       "is_disabled": true
     },
     {
       "name": "minecraft:ore_diamond_buried",
+      "is_disabled": true
+    },
+    {
+      "name": "minecraft:red_mushroom_normal",
       "is_disabled": true
     },
     {
@@ -49,7 +57,39 @@
       "is_disabled": true
     },
     {
+      "name": "spawn:patch_dragon_reeds_boreal_grove",
+      "is_disabled": true
+    },
+    {
+      "name": "spawn:patch_dragon_reeds_mangrove_swamp",
+      "is_disabled": true
+    },
+    {
+      "name": "spawn:patch_dragon_reeds_marsh",
+      "is_disabled": true
+    },
+    {
+      "name": "spawn:patch_dragon_reeds_river",
+      "is_disabled": true
+    },
+    {
+      "name": "spawn:patch_dragon_reeds_swamp",
+      "is_disabled": true
+    },
+    {
       "name": "spawn:patch_zombified_flower",
+      "is_disabled": true
+    },
+    {
+      "name": "supplementaries:cave_urns",
+      "is_disabled": true
+    },
+    {
+      "name": "supplementaries:ocean_barnacles",
+      "is_disabled": true
+    },
+    {
+      "name": "supplementaries:shore_barnacles",
       "is_disabled": true
     }
   ],

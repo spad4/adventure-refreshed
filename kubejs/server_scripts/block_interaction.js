@@ -13,6 +13,8 @@ function addSlicingTo(block_id, slice_id, max_slices) {
         const { block, item, player } = event;
         if (!item.hasTag("c:tools/knife")) return;
 
+        console.log("hi")
+
         const level = block.level;
         const x = block.centerX;
         const y = block.centerY;
@@ -38,16 +40,17 @@ function addSlicingTo(block_id, slice_id, max_slices) {
     })
 }
 
-addSlicingTo("bountifulfares:passion_fruit_tart", "delightful_fares:passion_fruit_tart_slice", 4)
-addSlicingTo("bountifulfares:elderberry_tart", "delightful_fares:elderberry_tart_slice", 4)
-addSlicingTo("bountifulfares:glow_berry_tart", "delightful_fares:glow_berry_tart_slice", 4)
-addSlicingTo("bountifulfares:sweet_berry_tart", "delightful_fares:sweet_berry_tart_slice", 4)
-addSlicingTo("bountifulfares:lapisberry_tart", "delightful_fares:lapis_berry_tart_slice", 4)
-addSlicingTo("bountifulfares:cocoa_cake", "delightful_fares:cocoa_cake_slice", 7)
-addSlicingTo("bountifulfares:coconut_cake", "delightful_fares:coconut_cake_slice", 7)
-addSlicingTo("bountifulfares:sponge_cake", "delightful_fares:sponge_cake_slice", 7)
-addSlicingTo("bountifulfares:melon_pie", "delightful_fares:melon_pie_slice", 4)
-addSlicingTo("bountifulfares:orange_pie", "delightful_fares:orange_pie_slice", 4)
-addSlicingTo("bountifulfares:lemon_pie", "delightful_fares:lemon_pie_slice", 4)
-addSlicingTo("bountifulfares:plum_pie", "delightful_fares:plum_pie_slice", 4)
-addSlicingTo("bountifulfares:hoary_pie", "delightful_fares:hoary_pie_slice", 4)
+addSlicingTo("bountifulfares:passion_fruit_tart", "delightful_fares:passion_fruit_tart_slice", 4);
+addSlicingTo("bountifulfares:elderberry_tart", "delightful_fares:elderberry_tart_slice", 4);
+addSlicingTo("bountifulfares:glow_berry_tart", "delightful_fares:glow_berry_tart_slice", 4);
+addSlicingTo("bountifulfares:sweet_berry_tart", "delightful_fares:sweet_berry_tart_slice", 4);
+addSlicingTo("bountifulfares:lapisberry_tart", "delightful_fares:lapis_berry_tart_slice", 4);
+addSlicingTo("bountifulfares:cocoa_cake", "delightful_fares:cocoa_cake_slice", 7);
+addSlicingTo("bountifulfares:coconut_cake", "delightful_fares:coconut_cake_slice", 7);
+addSlicingTo("bountifulfares:sponge_cake", "delightful_fares:sponge_cake_slice", 7);
+addSlicingTo("bountifulfares:melon_pie", "delightful_fares:melon_pie_slice", 4);
+addSlicingTo("bountifulfares:orange_pie", "delightful_fares:orange_pie_slice", 4);
+addSlicingTo("bountifulfares:lemon_pie", "delightful_fares:lemon_pie_slice", 4);
+addSlicingTo("bountifulfares:plum_pie", "delightful_fares:plum_pie_slice", 4);
+addSlicingTo("bountifulfares:hoary_pie", "delightful_fares:hoary_pie_slice", 4);
+addSlicingTo("bountifulfares:artisan_bread", "culturaldelights:rustic_loaf_slice", 7);

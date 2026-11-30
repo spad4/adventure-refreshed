@@ -23,6 +23,9 @@
         "/farmersdelight:(?<wood>.+)_fence/": [
             "farmersdelight:${wood}_fence_gate"
         ],
+        "/culturaldelights:(?<wood>.+)_fence/": [
+            "culturaldelights:${wood}_fence_gate"
+        ],
         "/bountifulfares:(?<wood>.+)_fence/": [
             "bountifulfares:${wood}_fence_gate",
             "bountifulfares:${wood}_pickets",
@@ -77,9 +80,7 @@
             "handcrafted:${material}_corner_trim",
             "handcrafted:${material}_pillar_trim",
             "everycomp:hc/nomansland/${material}_corner_trim",
-            "everycomp:hc/nomansland/${material}_pillar_trim",
-            "everycomp:hc/bountifulfares/${material}_corner_trim",
-            "everycomp:hc/bountifulfares/${material}_pillar_trim"
+            "everycomp:hc/nomansland/${material}_pillar_trim"
         ],
         "/everycomp:nml/(?<ns>.+)/trimmed_(?<material>.+)_planks/": [
             "everycomp:hc/${ns}/${material}_corner_trim",
@@ -137,7 +138,7 @@
             "farmersdelight:full_tatami_mat",
             "farmersdelight:half_tatami_mat"
         ],
-        "/another_furniture:(?<wood>^(?!walnut).+)_drawer/": [
+        "/another_furniture:(?<wood>.+)_drawer/": [
             "farmersdelight:${wood}_cabinet"
         ],
         "minecraft:iron_bars": [
@@ -150,10 +151,32 @@
         "dungeonsdelight:stained_scrap_bars": [
             "dungeonsdelight:stained_scrap_railing"
         ],
-        "/everycomp:af/(?<ns>.+)/(?<wood>.+)_drawer/": [
-            "everycomp:fd/${ns}/${wood}_cabinet",
-            "farmersdelight:${wood}_cabinet",
-            "${ns}:${wood}_cabinet"
+        "everycomp:af/dungeonsdelight/wormwood_drawer": [
+            "dungeonsdelight:wormwood_cabinet"
+        ],
+        "everycomp:af/quark/azalea_drawer": [
+            "everycomp:fd/quark/azalea_cabinet"
+        ],
+        "everycomp:af/culturaldelights/beanstalk_drawer": [
+            "culturaldelights:beanstalk_cabinet"
+        ],
+        "everycomp:af/bountifulfares/hoary_drawer": [
+            "farmersdelight:hoary_cabinet"
+        ],
+        "everycomp:af/nomansland/pine_drawer": [
+            "nomansland:pine_cabinet"
+        ],
+        "everycomp:af/nomansland/maple_drawer": [
+            "nomansland:maple_cabinet"
+        ],
+        "everycomp:af/nomansland/willow_drawer": [
+            "nomansland:willow_cabinet"
+        ],
+        "everycomp:af/spawn/rotten_drawer": [
+            "everycomp:fd/spawn/rotten_cabinet"
+        ],
+        "everycomp:af/spawn/date_drawer": [
+            "everycomp:fd/spawn/date_cabinet"
         ],
         "/minecraft:(?<color>.+)_wool/": [
             "minecraft:${color}_carpet"
@@ -184,6 +207,9 @@
         ],
         "farmersdelight:canvas": [
             "farmersdelight:canvas_rug"
+        ],
+        "culturaldelights:avocado_log": [
+            "culturaldelights:avocado_wood"
         ]
     }
 }

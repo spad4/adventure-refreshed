@@ -62,7 +62,7 @@
                             "function": "minecraft:set_count"
                         }
                     ],
-                    "name": "bountifulfares:maize_seeds"
+                    "name": "culturaldelights:corn_kernels"
                 },
                 {
                     "type": "minecraft:item",

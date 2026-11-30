@@ -8,6 +8,10 @@
     "tag.item.c.foods.turtle_eggs": "Turtle Eggs",
     "tag.item.c.foods.tree_fruits": "Tree Fruits",
     "tag.item.c.foods.bat_wing": "Bat Wings",
+    "tag.item.c.foods.raw_chicken": "Raw Poultry",
+    "tag.item.c.foods.cooked_chicken": "Cooked Poultry",
+    "tag.item.c.foods.tentacles": "Tentacles",
+    "tag.item.c.foods.squid": "Squid",
     "tag.item.c.moss": "Moss",
     "tag.item.minersdelight.baked_cave_carrot": "Baked Cave Carrots",
     "tag.item.minersdelight.raw_insect_meat": "Raw Insect Meat",
@@ -34,6 +38,10 @@
     "tag.item.advref.green_compost": "Green Compost",
     "tag.item.advref.botanists_bundle_accepts": "Botanist's Bundle Holds",
     "tag.item.advref.trail_mix_seeds": "Trail Mix Seeds",
+    "tag.item.advref.wheat_grain": "Wheat Grain",
+    "tag.item.advref.throwable": "Throwable",
+    "tag.item.advref.carrots": "Carrots",
+    "tag.item.advref.citrus": "Citrus Fruits",
     "tag.item.spawn.catches_octopus": "Catches Octopus",
     "tag.item.spawn.hampster_tempts": "Hampster Tempts",
     "tag.item.spawn.ant_feeds": "Ant Food",
@@ -51,5 +59,9 @@
     "tag.item.delightful_fares.black_tea_ingredients": "Black Tea Ingredients",
     "tag.item.delightful_fares.red_tea_ingredients": "Red Tea Ingredients",
     "key_key.kubejs.toggle_assisted_building": "Toggle Assisted Building",
-    "tag.item.advref.compost_base": "Compost Base"
+    "tag.item.advref.compost_base": "Compost Base",
+    "tag.item.culturaldelights.smoked_all_eggplants": "Smoked Eggplants",
+    "tag.item.culturaldelights.cucumbers": "Cucumbers",
+    "tag.item.culturaldelights.avocados": "Avocados",
+    "tag.item.culturaldelights.full_meats": "Full Meats"
 }
