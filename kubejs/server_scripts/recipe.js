@@ -118,19 +118,22 @@ ServerEvents.recipes(event => {
     }
 
     const addCooking = (output, ingredients, amount, container, time) => {
-        event.custom({
+        let recipe = {
             type: "farmersdelight:cooking",
             ingredients: ingredients.map(itemToObject),
             result: {
                 id: output,
                 count: amount
             },
-            container: {
+            cooktime: time
+        }
+        if (container) {
+            recipe.container = {
                 id: container,
                 count: 1
-            },
-            cooktime: time
-        })
+            }
+        }
+        event.custom(recipe)
     }
 
     const addMonsterCooking = (output, ingredients, amount, time, container) => {
@@ -740,6 +743,9 @@ ServerEvents.recipes(event => {
     /**
      * Spawn Shell Fragments -> No Man's Land Seashells
      */
+    addShapeless("nomansland:seashells", 1, [
+        "spawn:clam"
+    ]);
     addShaped("spawn:casting_net", 1, [
         " S ",
         "RRR",
@@ -1604,6 +1610,20 @@ ServerEvents.recipes(event => {
         "culturaldelights:corn_cob",
     ], 1, "minecraft:bowl", TEN_SECONDS)
     
+    addCooking("kubejs:agar", [
+        "spawn:red_algae",
+        "spawn:red_algae",
+        "spawn:red_algae",
+        "spawn:red_algae",
+    ], 1, null, TEN_SECONDS)
+
+    addCooking("kubejs:green_tea_agar", [
+        "kubejs:agar",
+        "culturaldelights:beans",
+        "bountifulfares:tea_leaves",
+        "minecraft:sugar",
+    ], 1, null, TEN_SECONDS)
+
     event.replaceOutput({type: "minecraft:blasting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
     event.replaceOutput({type: "minecraft:smelting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
 

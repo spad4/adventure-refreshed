@@ -35,6 +35,7 @@ StartupEvents.registry("item", event => {
     
     event.create("corn_flour").texture("kubejs:item/corn_flour").maxStackSize(64).displayName("Corn Flour");
     event.create("agar").texture("kubejs:item/agar").maxStackSize(64).displayName("Agar");
+    event.create("green_tea_agar").texture("kubejs:item/green_tea_agar").maxStackSize(64).displayName("Green Tea Agar");
 
     createCopperCupItem("leek_stew_cup", 3, 1.2, "bountifulfares:enrichment", FORTYFIVE_SECONDS, 0);
     createCopperCupItem("fish_stew_cup", 5, 1.2, "bountifulfares:restoration", FORTYFIVE_SECONDS, 0);

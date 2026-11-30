@@ -21,7 +21,7 @@ flour_throwing_cooldown = 0
 #Foods with containers can be eaten on Ceramic Dishes
 container_foods_eatable_on_dish = false
 #Pumpkin Pie can be placed as a block
-placeable_pumpkin_pie = true
+placeable_pumpkin_pie = false
 #Cakes make eating sounds
 cake_eating_sounds = true
 #Sweet Berries cannot place Sweet Berry Bushes
