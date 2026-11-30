@@ -1177,6 +1177,28 @@ ServerEvents.recipes(event => {
 
     event.remove({type:"culturaldelights:baking", input: "farmersdelight:salmon_slice", output: "farmersdelight:cooked_cod_slice"})
 
+    editShapeless("nomansland:pesto_bottle", 1, [
+        "nomansland:pine_nuts",
+        "minecraft:fern",
+        "culturaldelights:cooking_oil",
+        "culturaldelights:cheese_wedge",
+        "minecraft:glass_bottle"
+    ])
+
+    replaceWithBaking("nomansdelight:pesto_pizza", 1, [
+        "#c:foods/cooked_venison",
+        "nomansland:pesto_bottle",
+        "#c:foods/cooked_venison",
+        "farmersdelight:wheat_dough",
+        "#c:eggs",
+        "farmersdelight:wheat_dough",
+    ])
+
+    /**
+     * Bountiful Fares Fermenting
+     * Fermenting Vessel -> Vat
+     */
+
     replaceWithAging("bountifulfares:apple_cider_jar", 1, [
         "#bountifulfares:fermentation_water_sources",
         "minecraft:apple",
@@ -1310,18 +1332,6 @@ ServerEvents.recipes(event => {
             "bountifulfares:flour",
             "bountifulfares:flour"
         ]
-    );
-    editOutputShaped("nomansdelight:pesto_pizza", 1,
-        [
-            "FCF",
-            "WEW",
-        ],
-        {
-            F: "#c:foods/cooked_venison",
-            E: "minecraft:egg",
-            C: "nomansland:pesto_bottle",
-            W: "bountifulfares:flour",
-        }
     );
     addCooking("bountifulfares:crusted_beef",
         ["#c:foods/cooked_beef", "nomansland:walnuts", "minecraft:potato", "bountifulfares:elderberries"],
