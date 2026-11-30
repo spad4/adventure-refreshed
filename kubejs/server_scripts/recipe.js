@@ -340,9 +340,8 @@ ServerEvents.recipes(event => {
      * 1 Ingot -> 8 Nuggets
      * 8 Nuggets -> 1 Ingot
      */
-    event.forEachRecipe({
-        output: "#c:storage_blocks"
-    }, recipe => {
+    
+    const storageRecipeFunction = (recipe) => {
 
         let output = recipe.originalRecipeResult;
         let originalIngredient = recipe.originalRecipeIngredients[0]
@@ -364,7 +363,17 @@ ServerEvents.recipes(event => {
                 "#": originalIngredient
             });
         event.shapeless(Item.of(originalIngredient.first, 8), output);
-    });
+    }
+
+    event.forEachRecipe({
+        output: "#c:storage_blocks",
+        type: "minecraft:crafting_shaped"
+    }, storageRecipeFunction);
+
+    event.forEachRecipe({
+        output: "#c:storage_blocks",
+        type: "minecraft:crafting_shapeless"
+    }, storageRecipeFunction);
 
     event.forEachRecipe({
         input: "#c:nuggets",
@@ -1595,6 +1604,8 @@ ServerEvents.recipes(event => {
         "culturaldelights:corn_cob",
     ], 1, "minecraft:bowl", TEN_SECONDS)
     
+    event.replaceOutput({type: "minecraft:blasting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
+    event.replaceOutput({type: "minecraft:smelting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
 
     editShapelessByInput("minersdelight:gossypium", "minecraft:string", 1, ["minersdelight:gossypium"])
     addMilling("kubejs:corn_flour", "culturaldelights:corn_cob", 2);
