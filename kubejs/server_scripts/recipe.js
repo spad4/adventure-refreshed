@@ -133,6 +133,19 @@ ServerEvents.recipes(event => {
         })
     }
 
+    const addMonsterCooking = (output, ingredients, amount, time, container) => {
+        let recipe = {
+            type: "dungeonsdelight:monster_cooking",
+            ingredients: ingredients.map(itemToObject),
+            result: {
+                id: output,
+                count: amount
+            },
+            cooktime: time
+        }
+        event.custom(recipe)
+    }
+
     const addAging = (output, amount, ingredients, time, temperature, container) => {
         let recipe = {
             type: "culturaldelights:aging",
@@ -203,6 +216,11 @@ ServerEvents.recipes(event => {
     const replaceWithCooking = (output, ingredients, amount, container, time) => {
         event.remove({ output: output })
         addCooking(output, ingredients, amount, container, time)
+    }
+    
+    const replaceWithMonsterCooking = (output, ingredients, amount, time) => {
+        event.remove({ output: output })
+        addMonsterCooking(output, ingredients, amount, time)
     }
 
     const replaceWithBaking = (output, amount, ingredients, time) => {
@@ -747,6 +765,72 @@ ServerEvents.recipes(event => {
     addShellCase("yellow")
     addShellCase("red")
     addShellCase("purple")
+
+    /**
+     * Dungeons Delight Flesh Replacement
+     * Any Flesh Item -> Rotten Tripe
+     */
+
+    replaceWithMonsterCooking("dungeonsdelight:bloody_mary", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:silverfish_abdomen",
+        "#c:crops/cabbage",
+    ], 1, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:gyudon", [
+        "dungeonsdelight:rotten_tripe",
+        "#dungeonsdelight:sculk_cheese",
+        "farmersdelight:cooked_rice",
+        "farmersdelight:fried_egg",
+        "farmersdelight:onion",
+    ], 1, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:rubaboo", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "#dungeonsdelight:rubaboo_ingredients",
+        "#advref:gelatinous",
+    ], 1, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:rubaboo_cup", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "#dungeonsdelight:rubaboo_ingredients",
+        "#advref:gelatinous",
+    ], 2, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:salt_soaked_stew", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "minecraft:kelp",
+        "minecraft:salmon",
+        "minecraft:beetroot",
+    ], 1, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:salt_soaked_stew_cup", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "minecraft:kelp",
+        "minecraft:salmon",
+        "minecraft:beetroot",
+    ], 2, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:soaked_skewer", [
+        "dungeonsdelight:rotten_tripe",
+        "minersdelight:tentacles",
+        "#dungeonsdelight:sea_plants",
+        "#dungeonsdelight:sea_plants",
+    ], 1, TEN_SECONDS)
+
+    replaceWithMonsterCooking("dungeonsdelight:terrine_loaf", [
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:rotten_tripe",
+        "dungeonsdelight:slime_noodles",
+        "dungeonsdelight:rotbulb",
+        "dungeonsdelight:ancient_egg",
+    ], 1, TEN_SECONDS)
+
 
     /** 
      * Cultural Delights Baking Parity

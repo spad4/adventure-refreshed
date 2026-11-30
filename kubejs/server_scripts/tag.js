@@ -235,7 +235,7 @@ ServerEvents.tags("item", event => {
         "kubejs:agar"
     ]);
     event.add("c:drinks/milk", [
-        "bountifulfares:coconut_milk"
+        "bountifulfares:coconut_milk_bottle"
     ])
     event.add("advref:wheat_grain", [
         "minecraft:wheat",

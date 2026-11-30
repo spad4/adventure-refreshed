@@ -878,6 +878,9 @@
     "everycomp:fd/quark/ancient_cabinet",
     "culturaldelights:cooked_calamari",
     "culturaldelights:raw_calamari",
-    "bountifulfares:fermentation_vessel"
+    "bountifulfares:fermentation_vessel",
+    "minecraft:rotten_flesh",
+    "dungeonsdelight:gritty_flesh",
+    "dungeonsdelight:brined_flesh"
   ]
 }
