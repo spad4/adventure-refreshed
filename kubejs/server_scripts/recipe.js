@@ -30,7 +30,6 @@ const REMOVE_CRAFTING_SHAPELESS = [
     "bountifulfares:bountiful_stew",
     "farmersdelight:wheat_dough",
     "bountifulfares:passion_fruit_tart",
-    "minecraft:pumpkin_pie",
     "bountifulfares:passion_fruit_tart",
     "bountifulfares:elderberry_tart",
     "bountifulfares:lapisberry_tart",
@@ -885,7 +884,13 @@ ServerEvents.recipes(event => {
         "farmersdelight:pumpkin_slice",
         "farmersdelight:pie_crust",
     ], TWENTY_SECONDS);
-    
+    addShapeless("minecraft:pumpkin_pie", 1, [
+        "farmersdelight:pumpkin_pie_slice",
+        "farmersdelight:pumpkin_pie_slice",
+        "farmersdelight:pumpkin_pie_slice",
+        "farmersdelight:pumpkin_pie_slice",
+    ])
+
     editShapeless("supplementaries:pancake", 3, [
         "minecraft:sugar",
         "#c:drinks/milk",

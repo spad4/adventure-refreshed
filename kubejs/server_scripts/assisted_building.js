@@ -36,11 +36,15 @@ BlockEvents.rightClicked((event) => {
         return;
     }
 
-    const [target, previous, face, hit] = global.assistedBuildingNextBlock(entity, itemBlock);
+    // const [target, previous, face, hit] = global.assistedBuildingNextBlock(entity, itemBlock);
+    const [target, previous, face, hit] = assistedBuildingNextBlock(entity, itemBlock);
     if (!previous) {
         event.cancel();
         return;
-    };
+    }
+    else if (!target) {
+        return;
+    }
 
     const finalState = global.assistedBuildingCollectProperties(
         itemBlock,
@@ -99,6 +103,20 @@ const SHAPE_GROUPS = [
     "bowl",
     "cup",
     "crockery_combo",
+
+    "hyphae",
+
+    "snow",
+
+    "kitchen_hood_pipe",
+
+    "side_table",
+
+    "medium_pot",
+    "wide_pot",
+    "thick_pot",
+
+    "hanging_canvas_sign",
 ];
 
 BlockEvents.broken((event) => {

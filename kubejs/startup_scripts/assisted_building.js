@@ -55,17 +55,36 @@ global.assistedBuildingNextBlock = (player, itemBlock) => {
         offset = myDirection;
     }
 
-    let target = block.offset(offset);
-    let previous = block;
-    if (stairOffset) target = target.offset(stairOffset);
-    while (!target.hasTag("minecraft:replaceable") || target.id == itemBlock.id) {
+    let target = block;
+    let previous = null;
+    let hitMatching = false;
+    let cap = 16
+    do {
         if (player.distanceToBlock(target.pos) > player.reachDistance + 4) {
-            return [null, null, null, null];
+            return [null, null, null, null]
         }
+
+        if (target.id == itemBlock.id) {
+            hitMatching = true;
+        }
+
+        if (target.hasTag("minecraft:replaceable")) {
+            break;
+        }
+        else if (target.id != itemBlock.id && target != block) {
+            if (hitMatching == true) {
+                return [null, null, null, null]
+            }
+            else {
+                return [null, target, null, null]
+            }
+        }
+
         previous = target;
         target = target.offset(offset);
         if (stairOffset) target = target.offset(stairOffset);
-    }
+        cap--;
+    } while (cap > 0)
 
     return [target, previous, facing, rayTrace.hit];
 };
