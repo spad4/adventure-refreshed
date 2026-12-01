@@ -890,6 +890,11 @@
     "everycomp:q/culturaldelights/beanstalk_vertical_slab",
     "everycomp:q/culturaldelights/vertical_beanstalk_planks",
     "everycomp:hc/culturaldelights/beanstalk_dining_bench",
-    "everycomp:hc/quark/ancient_counter"
+    "everycomp:hc/quark/ancient_counter",
+    "dungeonsdelight:flint_cleaver",
+    "dungeonsdelight:iron_cleaver",
+    "dungeonsdelight:diamond_cleaver",
+    "dungeonsdelight:netherite_cleaver",
+    "dungeonsdelight:golden_cleaver"
   ]
 }
