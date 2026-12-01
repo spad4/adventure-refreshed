@@ -36,8 +36,7 @@ BlockEvents.rightClicked((event) => {
         return;
     }
 
-    // const [target, previous, face, hit] = global.assistedBuildingNextBlock(entity, itemBlock);
-    const [target, previous, face, hit] = assistedBuildingNextBlock(entity, itemBlock);
+    const [target, previous, face, hit] = global.assistedBuildingNextBlock(entity, itemBlock);
     if (!previous) {
         event.cancel();
         return;
@@ -133,8 +132,16 @@ BlockEvents.broken((event) => {
             block.popItemFromFace(drop, result.facing);
         });
     }
+
+    let hit = result.hit;
+    let facing = result.facing
+
+    if (!result.hit) {
+        hit = block;
+        facing = entity.horizontalDirection;
+    }
     
-    let blockHitResult = new $BlockHitResult(result.hit, result.facing, block.pos, false);
+    let blockHitResult = new $BlockHitResult(hit, facing, block.pos, false);
     let copiedState = itemBlock.getStateForPlacement(
         new $BlockPlaceContext(entity, $InteractionHand.MAIN_HAND, item, blockHitResult),
     );

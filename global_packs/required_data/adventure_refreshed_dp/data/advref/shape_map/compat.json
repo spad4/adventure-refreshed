@@ -26,6 +26,11 @@
         "/culturaldelights:(?<wood>.+)_fence/": [
             "culturaldelights:${wood}_fence_gate"
         ],
+        "/culturaldelights:(?<wood>.+)_fence/": [
+            "culturaldelights:${wood}_fence_gate",
+            "everycomp:bf/culturaldelights/${wood}_trellis",
+            "everycomp:bf/culturaldelights/${wood}_pickets"
+        ],
         "/bountifulfares:(?<wood>.+)_fence/": [
             "bountifulfares:${wood}_fence_gate",
             "bountifulfares:${wood}_pickets",
@@ -210,6 +215,9 @@
         ],
         "culturaldelights:avocado_log": [
             "culturaldelights:avocado_wood"
+        ],
+        "minecraft:crafting_table": [
+            "crafting_mats:crafting_mat"
         ]
     }
 }

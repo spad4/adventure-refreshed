@@ -301,7 +301,7 @@ ServerEvents.recipes(event => {
     makeBlasting("minecraft:golden_chestplate", "minecraft:gold_nugget", 32);
     makeBlasting("minecraft:golden_leggings", "minecraft:gold_nugget", 28);
     makeBlasting("minecraft:golden_boots", "minecraft:gold_nugget", 16);
-    makeBlasting("minecraft:golden_horse_armor", "minecraft:iron_nugget", 24);
+    makeBlasting("minecraft:golden_horse_armor", "minecraft:gold_nugget", 24);
     makeBlasting("farmersdelight:golden_knife", "minecraft:gold_nugget", 4);
     makeBlasting("dungeonsdelight:golden_cleaver", "minecraft:gold_nugget", 12);
     makeBlasting("simplest_copper_gear:copper_pickaxe", "kubejs:copper_nugget", 12);
@@ -914,6 +914,13 @@ ServerEvents.recipes(event => {
         "culturaldelights:tortilla",
         "farmersdelight:onion",
         "#minersdelight:baked_cave_carrot",
+    ])
+
+    editShapeless("nomansdelight:horse_wrap", 1, [
+        "culturaldelights:tortilla",
+        "#c:foods/cooked_horse",
+        "#c:crops/cabbage",
+        "farmersdelight:tomato",
     ])
 
     replaceWithBaking("minersdelight:fake_meatloaf", 1, [

@@ -14,7 +14,7 @@ ServerEvents.tags("item", event => {
         "minecraft:carrot",
         "minecraft:potato",
         "minecraft:beetroot",
-        "bountifulfares:maize",
+        "culturaldelights:corn_cob",
         "bountifulfares:leek",
         "farmersdelight:cabbage",
         "farmersdelight:tomato",
@@ -537,6 +537,7 @@ ServerEvents.tags("block", event => {
         "bountifulfares:artisan_cookies",
         "bountifulfares:artisan_bread",
         "supplementaries:pancake",
+        "#sootychimneys:chimneys",
     ])
     event.add("offgrid:can_blocklog", [
         "#bountifulfares:trellises",

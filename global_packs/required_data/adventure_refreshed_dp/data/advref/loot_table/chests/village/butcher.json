@@ -47,7 +47,7 @@
                             "function": "minecraft:set_count"
                         }
                     ],
-                    "name": "minecraft:rotten_flesh"
+                    "name": "dungeonsdelight:rotten_tripe"
                 },
                 {
                     "type": "minecraft:item",

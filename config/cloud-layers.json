@@ -1,0 +1,131 @@
+{
+  "enableMod": true,
+  "heightOffset": 0,
+  "useWorldOffset": false,
+  "useWorldTime": true,
+  "renderDistance": 0,
+  "useVanillaFog": false,
+  "useCustomLayers": true,
+  "layers": [
+    {
+      "name": "Lower",
+      "seed": 11,
+      "height": 236,
+      "appearance": {
+        "thickness": 0,
+        "scale": 12,
+        "color": 16777215,
+        "opacity": 80,
+        "texture": "NEW"
+      },
+      "movement": {
+        "speed": 100,
+        "direction": "WEST",
+        "skyboxMode": false
+      },
+      "conditions": {
+        "clearWeather": true,
+        "rainyWeather": true,
+        "stormyWeather": true,
+        "startTime": 0,
+        "endTime": 24000
+      }
+    },
+    {
+      "name": "Upper",
+      "seed": 12,
+      "height": 300,
+      "appearance": {
+        "thickness": 0,
+        "scale": 8,
+        "color": 16777215,
+        "opacity": 20,
+        "texture": "NEW"
+      },
+      "movement": {
+        "speed": 80,
+        "direction": "NORTH",
+        "skyboxMode": false
+      },
+      "conditions": {
+        "clearWeather": true,
+        "rainyWeather": true,
+        "stormyWeather": true,
+        "startTime": 0,
+        "endTime": 24000
+      }
+    },
+    {
+      "name": "Atmosphere",
+      "seed": 4208620564000881761,
+      "height": 364,
+      "appearance": {
+        "thickness": 0,
+        "scale": 12,
+        "color": 16777215,
+        "opacity": 5,
+        "texture": "OLD"
+      },
+      "movement": {
+        "speed": 60,
+        "direction": "EAST",
+        "skyboxMode": false
+      },
+      "conditions": {
+        "clearWeather": true,
+        "rainyWeather": true,
+        "stormyWeather": true,
+        "startTime": 0,
+        "endTime": 24000
+      }
+    },
+    {
+      "name": "",
+      "seed": 1938359101331201205,
+      "height": 192,
+      "appearance": {
+        "thickness": 0,
+        "scale": 12,
+        "color": 16777215,
+        "opacity": 50,
+        "texture": "OVERCAST"
+      },
+      "movement": {
+        "speed": 140,
+        "direction": "WEST",
+        "skyboxMode": false
+      },
+      "conditions": {
+        "clearWeather": false,
+        "rainyWeather": true,
+        "stormyWeather": true,
+        "startTime": 0,
+        "endTime": 24000
+      }
+    },
+    {
+      "name": "",
+      "seed": -7426682021703857174,
+      "height": 220,
+      "appearance": {
+        "thickness": 0,
+        "scale": 12,
+        "color": 16777215,
+        "opacity": 80,
+        "texture": "DEFAULT"
+      },
+      "movement": {
+        "speed": 140,
+        "direction": "NORTH",
+        "skyboxMode": false
+      },
+      "conditions": {
+        "clearWeather": false,
+        "rainyWeather": false,
+        "stormyWeather": true,
+        "startTime": 0,
+        "endTime": 24000
+      }
+    }
+  ]
+}

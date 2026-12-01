@@ -881,6 +881,15 @@
     "bountifulfares:fermentation_vessel",
     "minecraft:rotten_flesh",
     "dungeonsdelight:gritty_flesh",
-    "dungeonsdelight:brined_flesh"
+    "dungeonsdelight:brined_flesh",
+    "everycomp:af/culturaldelights/beanstalk_table",
+    "everycomp:hc/culturaldelights/beanstalk_shelf",
+    "everycomp:hc/culturaldelights/beanstalk_nightstand",
+    "everycomp:hc/culturaldelights/beanstalk_cupboard",
+    "everycomp:q/culturaldelights/hollow_beanstalk_log",
+    "everycomp:q/culturaldelights/beanstalk_vertical_slab",
+    "everycomp:q/culturaldelights/vertical_beanstalk_planks",
+    "everycomp:hc/culturaldelights/beanstalk_dining_bench",
+    "everycomp:hc/quark/ancient_counter"
   ]
 }

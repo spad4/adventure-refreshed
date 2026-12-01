@@ -1,0 +1,22 @@
+{
+    "processors": [
+        {
+            "rules": [
+                {
+                    "output_state": {
+                        "Name": "spawn:cracked_rotten_planks"
+                    },
+                    "input_predicate": {
+                        "block": "spawn:rotten_planks",
+                        "probability": 0.50,
+                        "predicate_type": "minecraft:random_block_match"
+                    },
+                    "location_predicate": {
+                        "predicate_type": "minecraft:always_true"
+                    }
+                }
+            ],
+            "processor_type": "minecraft:rule"
+        }
+    ]
+}
