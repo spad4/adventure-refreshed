@@ -1,10 +1,14 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-11-22_17-10-06",
+  "config_datetime": "2026-11-29_21-00-51",
   "global": {
     "disable_all_placed_features": false
   },
   "placed_features": [
+    {
+      "name": "minecraft:brown_mushroom_normal",
+      "is_disabled": true
+    },
     {
       "name": "minecraft:ore_diamond",
       "is_disabled": true
@@ -14,11 +18,27 @@
       "is_disabled": true
     },
     {
+      "name": "minecraft:red_mushroom_normal",
+      "is_disabled": true
+    },
+    {
       "name": "minecraft:spring_water",
       "is_disabled": false,
       "blacklisted_biomes": [
         "nomansland:cave_depths"
       ]
+    },
+    {
+      "name": "bountifulfares:wild_maize_placed",
+      "is_disabled": true
+    },
+    {
+      "name": "culturaldelights:lemon_placed",
+      "is_disabled": true
+    },
+    {
+      "name": "culturaldelights:mint_placed",
+      "is_disabled": true
     },
     {
       "name": "dungeonsdelight:patch_wild_rotbulb",

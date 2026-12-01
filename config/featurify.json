@@ -1,6 +1,6 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-11-29_21-00-51",
+  "config_datetime": "2026-12-01_15-15-54",
   "global": {
     "disable_all_placed_features": false
   },
@@ -39,6 +39,20 @@
     {
       "name": "culturaldelights:mint_placed",
       "is_disabled": true
+    },
+    {
+      "name": "culturaldelights:wild_corn_placed",
+      "is_disabled": false,
+      "whitelisted_biomes": [
+        "spawn:volcanic_island",
+        "minecraft:savanna_plateau",
+        "minecraft:savanna"
+      ],
+      "blacklisted_biomes": [
+        "minecraft:plains",
+        "minecraft:sunflower_plains",
+        "nomansland:lavender_field"
+      ]
     },
     {
       "name": "dungeonsdelight:patch_wild_rotbulb",
