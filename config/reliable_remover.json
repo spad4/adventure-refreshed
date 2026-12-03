@@ -899,6 +899,14 @@
     "everycomp:q/culturaldelights/avocado_leaf_carpet",
     "everycomp:q/culturaldelights/lemon_leaf_carpet",
     "everycomp:q/culturaldelights/fruiting_avocado_leaf_carpet",
-    "everycomp:q/culturaldelights/fruiting_lemon_leaf_carpet"
+    "everycomp:q/culturaldelights/fruiting_lemon_leaf_carpet",
+    "everycomp:nml/quark/trimmed_ancient_planks",
+    "supplementaries:quark/cannon_boat_ancient",
+    "everycomp:hc/quark/ancient_couch",
+    "everycomp:hc/quark/ancient_desk",
+    "everycomp:hc/quark/ancient_table",
+    "everycomp:hc/quark/ancient_fancy_bed",
+    "everycomp:hc/quark/ancient_cupboard",
+    "everycomp:hc/quark/ancient_shelf"
   ]
 }

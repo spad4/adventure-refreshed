@@ -60,5 +60,5 @@ ItemEvents.modification(event => {
     setDurability("minecraft:trident", DURABILITY.TRIDENT)
     setDurability("minecraft:mace", DURABILITY.MACE)
 
-    setDurability("brushstrokes:wax_brush", DURABILITY.WAX_BRUSH)
+    // setDurability("brushstrokes:wax_brush", DURABILITY.WAX_BRUSH)
 })
