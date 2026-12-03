@@ -140,6 +140,7 @@ ServerEvents.tags("item", event => {
         "minecraft:lilac",
         "minecraft:rose_bush",
         "minecraft:peony",
+        "spawn:sunflower",
         "#bountifulfares:vine_crop_seeds",
     ]);
     event.add("advref:throwable", [

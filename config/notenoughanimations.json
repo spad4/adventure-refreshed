@@ -8,7 +8,6 @@
     "minecraft:waxed_oxidized_copper_lantern",
     "quad-mstv-mtv:spruce_soul_torch",
     "minecraft:compass",
-    "minecraft:soul_torch",
     "minecraft:waxed_weathered_copper_lantern",
     "quad-mstv-mtv:jungle_soul_torch",
     "quad-mstv-mtv:birch_soul_torch",
@@ -41,7 +40,8 @@
     "bountifulfares:feldspar_lantern",
     "nomansland:sconce_soul_torch",
     "nomansland:sconce_torch",
-    "dungeonsdelight:living_torch"
+    "dungeonsdelight:living_torch",
+    "minecraft:soul_torch"
   ],
   "enableAnimationSmoothing": true,
   "enableInWorldMapRendering": true,

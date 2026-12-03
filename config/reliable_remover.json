@@ -907,6 +907,25 @@
     "everycomp:hc/quark/ancient_table",
     "everycomp:hc/quark/ancient_fancy_bed",
     "everycomp:hc/quark/ancient_cupboard",
-    "everycomp:hc/quark/ancient_shelf"
+    "everycomp:hc/quark/ancient_shelf",
+    "handcrafted:bear_trophy",
+    "handcrafted:phantom_trophy",
+    "handcrafted:blaze_trophy",
+    "handcrafted:creeper_trophy",
+    "handcrafted:fox_trophy",
+    "handcrafted:skeleton_trophy",
+    "handcrafted:goat_trophy",
+    "handcrafted:evoker_trophy",
+    "handcrafted:pufferfish_trophy",
+    "handcrafted:pillager_trophy",
+    "handcrafted:salmon_trophy",
+    "handcrafted:vindicator_trophy",
+    "handcrafted:silverfish_trophy",
+    "handcrafted:witch_trophy",
+    "handcrafted:skeleton_horse_trophy",
+    "handcrafted:spider_trophy",
+    "handcrafted:tropical_fish_trophy",
+    "handcrafted:wither_skeleton_trophy",
+    "handcrafted:wolf_trophy"
   ]
 }

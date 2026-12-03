@@ -1,0 +1,6 @@
+{
+  "plant": "spawn:sunflower",
+  "model": "default",
+  "texture": "bountifulfares:block/sunflower_trellis",
+  "can_duplicate": true
+}
