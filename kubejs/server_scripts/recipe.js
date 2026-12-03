@@ -414,6 +414,9 @@ ServerEvents.recipes(event => {
 
     editShapeless("kubejs:copper_nugget", 8, ["minecraft:copper_ingot"])
 
+    editShaped("minecraft:packed_ice", 1, ["CCC","CCC","CCC"], {"C": "minecraft:ice"})
+    editShaped("minecraft:blue_ice", 1, ["CCC","CCC","CCC"], {"C": "minecraft:packed_ice"})
+
     /** Carpet
      * 2 Wool -> 4 Carpets
      */
@@ -1638,6 +1641,25 @@ ServerEvents.recipes(event => {
 
     event.replaceOutput({type: "minecraft:blasting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
     event.replaceOutput({type: "minecraft:smelting", output: "minecraft:copper_block"}, "minecraft:copper_block", "spelunkerspalette:copper_storage_block")
+
+    /**
+     * Hardcore Torches hmmm
+     */
+    // editShaped("hardcore_torches:unlit_torch", 1, ["C","S"], {
+    //     C: "farmersdelight:canvas",
+    //     S: "minecraft:stick"
+    // })
+
+    // editShapeless("hardcore_torches:fire_starter", 1, ["farmersdelight:rope", "minecraft:stick", "minecraft:stick"])
+
+    // editShaped("minecraft:lantern", 1, [
+    //     "III",
+    //     "ICI",
+    //     "III"
+    // ], {
+    //     C: "#advref:permanent_fuel",
+    //     I: "minecraft:iron_nugget"
+    // })
 
     editShapelessByInput("minersdelight:gossypium", "minecraft:string", 1, ["minersdelight:gossypium"])
     addMilling("kubejs:corn_flour", "culturaldelights:corn_cob", 2);

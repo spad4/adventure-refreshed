@@ -170,6 +170,10 @@ ServerEvents.tags("item", event => {
         "quark:pickarang",
         "quark:flamarang",
     ]);
+    // event.add("advref:permanent_fuel", [
+    //     "nomansland:resin",
+    //     "hardcore_torches:animal_fat"
+    // ])
     event.add("advref:backpack_utilities", [
         "minecraft:crafting_table",
         "minecraft:spyglass",
@@ -544,10 +548,17 @@ ServerEvents.tags("block", event => {
         "#another_furniture:shutters",
     ])
     event.add("offgrid:blockloggable", [
+        "#minecraft:beds",
         "#handcrafted:trims",
     ])
     event.add("offgrid:facing_attaching", [
         "amendments:wall_lantern",
+    ])
+    event.add("offgrid:layers", [
+        "farmersdelight:canvas_rug",
+        "spawn:red_algae_carpet",
+        "bountifulfares:coir_carpet",
+        "supplementaries:ash",
     ])
     event.add("another_furniture:chairs_tuckable_under", [
         "#handcrafted:tables",

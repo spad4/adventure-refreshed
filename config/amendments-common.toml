@@ -137,15 +137,9 @@
 	#Following pets teleport with you instantly when you teleport
 	pets_follow_teleports = true
 
-[container_pickup]
-	#Makes oicked up items go straight into a container held in your offhand (like bundle or shulker). Tag amendments:held_pickup_blacklist
-	#Allowed Values: OFF, OFFHAND, BOTH, MAIN_HAND
-	held_container_pickup = "OFFHAND"
-	pickup_sound = true
-
 [torch]
 	#Allows torches to set entities on fire
-	torch_fire = false
+	torch_fire = true
 	#Allows torches to set entities on fire when held in offhand given you are attacking with a sword
 	torch_fire_offhand = false
 	#Duration of the on fire effect applied by torches. In seconds

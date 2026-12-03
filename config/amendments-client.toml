@@ -18,8 +18,6 @@
 [projectiles]
 	#Makes snowballs render in 3D
 	snowball_3d = false
-	#Makes snowballs leave a trail of snowflakes and spawn more of them on hit
-	extra_particles = true
 	#Makes slimeballs render in 3D (supplementaries only)
 	slimeball_3d = true
 	#Makes ghast & blazes fireballs render in 3D
@@ -30,7 +28,7 @@
 	dragon_fireball_trail = true
 	#Makes 3D charges tumble in the air when moving
 	charges_tumble = true
-	#Makes 3D snowballs, slimeballs (supp compat) and mud balls (environmental compat) tumble in the air when moving
+	#Makes 3D snowballs and slimeballs (supp compat) tumble in the air when moving
 	projectiles_tumble = false
 
 	[projectiles.dragon_fireball]
@@ -82,8 +80,6 @@
 [lantern]
 	#Makes wall lantern use a simple block model instead of the animated tile entity renderer. This will make them render much faster but will also remove the animationNote that this option only affect lanterns close by as the one far away render as fast by default
 	fast_lanterns = false
-	#Shades swinging wall lanterns like an item instead of like a block. Makes them look the same on every wall, but loses ambient occlusion
-	entity_shading = true
 	#Size lanterns when held in hand
 	# Default: 0.625
 	# Range: 0.0 ~ 2.0
@@ -92,6 +88,8 @@
 	lantern_item_holding = true
 	#Makes lantern holding animation have the arm angled more upwards. Looks better if you have dynamic lights on
 	lantern_item_holding_up = false
+	#Shades swinging wall lanterns like an item instead of like a block. Makes them look the same on every wall, but loses ambient occlusion
+	entity_shading = true
 
 	[lantern.swing_physics]
 		min_angle = 0.7999999523162842
@@ -123,24 +121,23 @@
 	torch_item_flame = false
 	#Gives a special animation to supplementaries candle holders when held in hand
 	candle_holder_item_holding = true
-	#Size of candle holders when held in hand
-	# Default: 0.625
-	# Range: 0.0 ~ 2.0
-	candle_holder_item_size = 0.625
 	#Makes Torch and Lantern holding animation be fixed, not changing with player facing
 	fixed_holding_animations = false
 	#Prevents campfire smoke from rendering if there is a solid block above it
 	campfire_smoke_through_blocks = false
 	#Gives the villager trade buttons the same look loom and stonecutter buttons have
 	villager_trade_buttons = true
+	#Size lanterns when held in hand
+	# Default: 0.625
+	# Range: 0.0 ~ 2.0
+	handle_holder_item_size = 0.625
+	#Makes the selected hotbar slot slide to its new position. Higher is faster, 0 for vanilla behavior
+	# Default: 2.5
+	# Range: 0.0 ~ 5.0
+	hotbar_slot_animation_speed = 2.5
+	#If the hotbar slot animation wraps around the edges
+	hotbar_slot_animation_wrap = false
 
-	[misc.hotbar_slot_animation]
-		#Makes the selected hotbar slot slide to its new position. Higher is faster, 0 for vanilla behavior
-		# Default: 2.5
-		# Range: 0.0 ~ 5.0
-		speed = 2.5
-		#If the hotbar slot animation wraps around the edges
-		wrap = false
-		#What the animation does when the selection texture is opaque. NONE keeps it on top of the items, IN_BACKGROUND moves it behind them, TURNS_OFF disables the animation
-		#Allowed Values: NONE, IN_BACKGROUND, TURNS_OFF
-		opaque_behavior = "TURNS_OFF"
+[buckets]
+	#Axolotl buckets show the color of the axolotl inside
+	axolotl_variants = true

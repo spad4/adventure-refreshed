@@ -15,7 +15,7 @@
         "thickness": 0,
         "scale": 12,
         "color": 16777215,
-        "opacity": 80,
+        "opacity": 50,
         "texture": "NEW"
       },
       "movement": {

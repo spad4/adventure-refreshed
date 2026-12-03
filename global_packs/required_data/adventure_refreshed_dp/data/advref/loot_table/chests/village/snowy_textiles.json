@@ -5,7 +5,7 @@
             "entries": [
                 {
                     "type": "minecraft:loot_table",
-                    "value": "advref:chests/village/snowy_junk"
+                    "value": "advref:chests/village/taiga_junk"
                 }
             ]
         },
@@ -20,5 +20,5 @@
         }
     ],
     "functions": [],
-    "random_sequence": "advref:chests/village/snowy_textiles"
+    "random_sequence": "advref:chests/village/taiga_textiles"
 }

@@ -1,6 +1,6 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-12-01_15-15-54",
+  "config_datetime": "2026-12-02_18-31-23",
   "global": {
     "disable_all_placed_features": false
   },
@@ -27,6 +27,10 @@
       "blacklisted_biomes": [
         "nomansland:cave_depths"
       ]
+    },
+    {
+      "name": "bountifulfares:large_wild_maize_placed",
+      "is_disabled": true
     },
     {
       "name": "bountifulfares:wild_maize_placed",
