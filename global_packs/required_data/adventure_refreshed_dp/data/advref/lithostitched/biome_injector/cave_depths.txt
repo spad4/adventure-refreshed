@@ -1,0 +1,16 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#advref:cave_depths_replaces",
+  "region": "lithostitched:overworld",
+  "replacement": "nomansland:cave_depths",
+  "parameters": {
+    "erosion": {
+      "min_inclusive": -0.375
+    },
+    "y": {
+      "max_inclusive": -32,
+      "min_inclusive": -80
+    }
+  }
+}

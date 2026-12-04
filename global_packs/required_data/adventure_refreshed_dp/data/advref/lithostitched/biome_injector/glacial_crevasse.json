@@ -1,0 +1,19 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#nomansland:caves",
+  "region": "lithostitched:overworld",
+  "replacement": "advref:glacial_crevasse",
+  "parameters": {
+    "depth": {
+      "min_inclusive": 0.1
+    },
+    "temperature": {
+      "min_inclusive": -1.0,
+      "max_inclusive": -0.45
+    },
+    "y": {
+      "min_inclusive": -32
+    }
+  }
+}

@@ -515,9 +515,9 @@ ServerEvents.tags("block", event => {
         "#c:sandstone/blocks",
         "#minecraft:smelts_to_glass"
     ])
-    event.add("minecraft:deepslate_ore_replaceables", [
-        "minecraft:magma_block"
-    ]);
+    // event.add("minecraft:deepslate_ore_replaceables", [
+    //     "minecraft:magma_block"
+    // ]);
     // offgrid:can_offset,        blocks that can be offset from their regular position to align with a surface
     // offgrid:can_overlay,       blocks that can be placed with other blocks when they have space, every block is also included in can_offset
     // offgrid:facing_attaching,  blocks that attach to walls in the opposite direction their facing blockstate points, such as wall torches.

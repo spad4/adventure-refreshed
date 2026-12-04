@@ -26,8 +26,6 @@ StartupEvents.registry("item", event => {
             )
     }
 
-    event.create("copper_nugget").texture("kubejs:item/copper_nugget");
-
     // backpack components are provided in recipe output
     // because game crashes if i provide them here :(
     event.create("canvas_backpack").texture("kubejs:item/canvas_backpack").maxStackSize(1);

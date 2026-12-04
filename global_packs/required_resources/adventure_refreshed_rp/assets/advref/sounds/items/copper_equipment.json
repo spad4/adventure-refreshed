@@ -1,0 +1,14 @@
+{
+  "keys": [
+    "simplest_copper_gear:copper_axe",
+    "simplest_copper_gear:copper_boots",
+    "simplest_copper_gear:copper_chestplate",
+    "simplest_copper_gear:copper_helmet",
+    "simplest_copper_gear:copper_hoe",
+    "simplest_copper_gear:copper_leggings",
+    "simplest_copper_gear:copper_pickaxe",
+    "simplest_copper_gear:copper_shovel",
+    "simplest_copper_gear:copper_sword"
+  ],
+  "soundEvent": "minecraft:item.armor.equip_iron"
+}

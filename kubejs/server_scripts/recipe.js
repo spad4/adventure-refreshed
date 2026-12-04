@@ -304,15 +304,15 @@ ServerEvents.recipes(event => {
     makeBlasting("minecraft:golden_horse_armor", "minecraft:gold_nugget", 24);
     makeBlasting("farmersdelight:golden_knife", "minecraft:gold_nugget", 4);
     makeBlasting("dungeonsdelight:golden_cleaver", "minecraft:gold_nugget", 12);
-    makeBlasting("simplest_copper_gear:copper_pickaxe", "kubejs:copper_nugget", 12);
-    makeBlasting("simplest_copper_gear:copper_axe", "kubejs:copper_nugget", 12);
-    makeBlasting("simplest_copper_gear:copper_sword", "kubejs:copper_nugget", 8);
-    makeBlasting("simplest_copper_gear:copper_hoe", "kubejs:copper_nugget", 8);
-    makeBlasting("simplest_copper_gear:copper_shovel", "kubejs:copper_nugget", 4);
-    makeBlasting("simplest_copper_gear:copper_helmet", "kubejs:copper_nugget", 20);
-    makeBlasting("simplest_copper_gear:copper_chestplate", "kubejs:copper_nugget", 32);
-    makeBlasting("simplest_copper_gear:copper_leggings", "kubejs:copper_nugget", 28);
-    makeBlasting("simplest_copper_gear:copper_boots", "kubejs:copper_nugget", 16);
+    makeBlasting("simplest_copper_gear:copper_pickaxe", "spelunkery:copper_nugget", 12);
+    makeBlasting("simplest_copper_gear:copper_axe", "spelunkery:copper_nugget", 12);
+    makeBlasting("simplest_copper_gear:copper_sword", "spelunkery:copper_nugget", 8);
+    makeBlasting("simplest_copper_gear:copper_hoe", "spelunkery:copper_nugget", 8);
+    makeBlasting("simplest_copper_gear:copper_shovel", "spelunkery:copper_nugget", 4);
+    makeBlasting("simplest_copper_gear:copper_helmet", "spelunkery:copper_nugget", 20);
+    makeBlasting("simplest_copper_gear:copper_chestplate", "spelunkery:copper_nugget", 32);
+    makeBlasting("simplest_copper_gear:copper_leggings", "spelunkery:copper_nugget", 28);
+    makeBlasting("simplest_copper_gear:copper_boots", "spelunkery:copper_nugget", 16);
 
     /** Fences
      *  4 Planks -> 4 Fences
@@ -408,11 +408,11 @@ ServerEvents.recipes(event => {
         "###"
     ],
         {
-            "#": "kubejs:copper_nugget"
+            "#": "spelunkery:copper_nugget"
         }
     );
 
-    editShapeless("kubejs:copper_nugget", 8, ["minecraft:copper_ingot"])
+    editShapeless("spelunkery:copper_nugget", 8, ["minecraft:copper_ingot"])
 
     editShaped("minecraft:packed_ice", 1, ["CCC","CCC","CCC"], {"C": "minecraft:ice"})
     editShaped("minecraft:blue_ice", 1, ["CCC","CCC","CCC"], {"C": "minecraft:packed_ice"})

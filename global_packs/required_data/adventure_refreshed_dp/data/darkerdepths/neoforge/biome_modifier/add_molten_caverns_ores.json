@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "advref:molten_cavern",
+  "features": [
+    "darkerdepths:magma_disk",
+    "darkerdepths:scorched_remains_pile"
+  ],
+  "step": "underground_ores"
+}

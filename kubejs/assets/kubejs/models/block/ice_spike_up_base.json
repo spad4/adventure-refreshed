@@ -1,0 +1,7 @@
+{
+  "parent": "kubejs:block/ice_spike",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "kubejs:block/ice_spike_up_base"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "nomansland:cave_depths",
+  "region": "lithostitched:overworld",
+  "replacement": "advref:molten_cavern",
+  "parameters": {
+    "erosion": {
+      "min_inclusive": -0.375
+    },
+    "y": {
+      "max_inclusive": -80,
+      "min_inclusive": -128
+    }
+  }
+}

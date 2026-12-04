@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "kubejs:block/darkslate_top",
-    "side": "kubejs:block/darkslate"
-  }
-}

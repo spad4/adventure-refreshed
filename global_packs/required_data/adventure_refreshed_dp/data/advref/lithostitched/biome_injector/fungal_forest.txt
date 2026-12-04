@@ -1,0 +1,15 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#advref:swamp",
+  "region": "lithostitched:overworld",
+  "replacement": "advref:fungal_forest",
+  "parameters": {
+    "depth": {
+      "min_inclusive": 0.125
+    },
+    "y": {
+      "min_inclusive": -32
+    }
+  }
+}

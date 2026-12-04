@@ -1,0 +1,13 @@
+[
+    {
+        "inputs": [
+            "minecraft:dripstone_block"
+        ],
+        "output": "minecraft:packed_ice",
+        "biomes": [
+            "advref:glacial_crevasse",
+            "nomansland:caves",
+            "nomansland:cave_depths"
+        ]
+    }
+]

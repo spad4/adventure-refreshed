@@ -1,0 +1,19 @@
+{
+  "type": "lithostitched:replace_partially",
+  "dimension": "minecraft:overworld",
+  "targets": "#nomansland:caves",
+  "region": "lithostitched:overworld",
+  "replacement": "darkerdepths:sandy_catacombs",
+  "parameters": {
+    "depth": {
+      "min_inclusive": 0.1
+    },
+    "temperature": {
+      "min_inclusive": 0.55,
+      "max_inclusive": 1.0
+    },
+    "y": {
+      "min_inclusive": -32
+    }
+  }
+}

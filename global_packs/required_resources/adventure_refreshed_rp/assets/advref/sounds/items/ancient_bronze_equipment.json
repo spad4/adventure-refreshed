@@ -1,0 +1,9 @@
+{
+  "keys": [
+    "nomansland:ritual_pick",
+    "nomansland:ancient_bronze_mask",
+    "nomansland:ancestral_oath_sword",
+    "nomansland:ancient_bronze_chisel"
+  ],
+  "soundEvent": "minecraft:item.armor.equip_iron"
+}

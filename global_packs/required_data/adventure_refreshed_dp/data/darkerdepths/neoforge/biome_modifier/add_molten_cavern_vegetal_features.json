@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "advref:molten_cavern",
+  "features": [
+    "darkerdepths:darkslate_vegetation",
+    "darkerdepths:molten_cavern_petrified_roots"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -417,6 +417,17 @@
         "y": "NONE"
       },
       "sync": "supplementaries:slimed"
+    },
+    "yungscavebiomes:buffeted": {
+      "displacement": {
+        "x": 0,
+        "y": 0
+      },
+      "direction": {
+        "x": "NONE",
+        "y": "NONE"
+      },
+      "sync": "yungscavebiomes:buffeted"
     }
   },
   "resource": {

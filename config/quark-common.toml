@@ -779,7 +779,7 @@
 	"Glimmering Weald" = false
 	"Monster Box" = false
 	"Nether Obsidian Spikes" = false
-	"New Stone Types" = true
+	"New Stone Types" = false
 	"No More Lava Pockets" = true
 	Permafrost = false
 	"Spiral Spires" = false
