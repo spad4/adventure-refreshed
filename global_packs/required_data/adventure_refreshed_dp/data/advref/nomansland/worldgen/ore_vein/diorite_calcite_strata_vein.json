@@ -1,0 +1,133 @@
+{
+    "spacing": 32,
+    "separation": 16,
+    "probability": 0.5,
+    "generation_order": 25,
+    "radius": {
+        "type": "uniform",
+        "min_inclusive": 12,
+        "max_inclusive": 24
+    },
+    "target_condition": {
+        "type": "matching_block_tag",
+        "tag": "advref:diorite_calcite_strata_replaceables"
+    },
+    "min_height": {
+        "type": "constant",
+        "value": {
+            "absolute": -32
+        }
+    },
+    "max_height": {
+        "type": "constant",
+        "value": {
+            "absolute": 128
+        }
+    },
+    "vein_radius": {
+        "type": "constant",
+        "value": 40.0
+    },
+    "inverted": true,
+    "filler": {
+        "state_provider": {
+            "type": "nomansland:strata_state_provider",
+            "layers": [
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:calcite"
+                        }
+                    },
+                    "height": 3
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:diorite"
+                        }
+                    },
+                    "height": 1
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:calcite"
+                        }
+                    },
+                    "height": 1
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:diorite"
+                        }
+                    },
+                    "height": 1
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:calcite"
+                        }
+                    },
+                    "height": 2
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:diorite"
+                        }
+                    },
+                    "height": 1
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:calcite"
+                        }
+                    },
+                    "height": 3
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:diorite"
+                        }
+                    },
+                    "height": 2
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:calcite"
+                        }
+                    },
+                    "height": 3
+                },
+                {
+                    "data": {
+                        "type": "minecraft:simple_state_provider",
+                        "state": {
+                            "Name": "minecraft:diorite"
+                        }
+                    },
+                    "height": 2
+                }
+            ],
+            "noise_intensity": 2.0,
+            "randomize": false
+        },
+        "probability": 1.0,
+        "incoherence": 0.0
+    }
+}
