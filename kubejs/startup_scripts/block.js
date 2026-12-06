@@ -1,167 +1,272 @@
-// thank you _minimaxi 
-StartupEvents.registry("block", event => {
-  let $BlockBehaviourProperties = Java.loadClass("net.minecraft.world.level.block.state.BlockBehaviour$Properties")
-  let $Fluids = Java.loadClass("net.minecraft.world.level.material.Fluids")
-  let $PointedDripstoneBlock = Java.loadClass("net.minecraft.world.level.block.PointedDripstoneBlock")
-  let $DripstoneThickness = Java.loadClass("net.minecraft.world.level.block.state.properties.DripstoneThickness")
-  let $FallingBlockEntity = Java.loadClass("net.minecraft.world.entity.item.FallingBlockEntity")
+// thank you _minimaxi
+const playSound =
+    "playSound(net.minecraft.world.entity.Entity,net.minecraft.core.BlockPos,net.minecraft.sounds.SoundEvent,net.minecraft.sounds.SoundSource,float,float)";
 
-  let $Boolean = Java.loadClass("java.lang.Boolean")
+StartupEvents.registry("block", (event) => {
+    let $BlockBehaviourProperties = Java.loadClass("net.minecraft.world.level.block.state.BlockBehaviour$Properties");
+    let $Fluids = Java.loadClass("net.minecraft.world.level.material.Fluids");
+    let $PointedDripstoneBlock = Java.loadClass("net.minecraft.world.level.block.PointedDripstoneBlock");
+    let $DripstoneThickness = Java.loadClass("net.minecraft.world.level.block.state.properties.DripstoneThickness");
+    let $FallingBlockEntity = Java.loadClass("net.minecraft.world.entity.item.FallingBlockEntity");
 
-  let self = null // "this"
+    let $Boolean = Java.loadClass("java.lang.Boolean");
 
-  function isPointedDripstoneWithDirection(blockState, direction) {
-    return blockState["is(net.minecraft.world.level.block.Block)"](self) && blockState.getValue(BlockProperties.VERTICAL_DIRECTION) == direction
-  }
+    let self = null; // "this"
 
-  function isTip(blockState, bl) {
-    if (!blockState["is(net.minecraft.world.level.block.Block)"](self)) {
-      return false
+    function isPointedDripstoneWithDirection(blockState, direction) {
+        return (
+            blockState["is(net.minecraft.world.level.block.Block)"](self) &&
+            blockState.getValue(BlockProperties.VERTICAL_DIRECTION) == direction
+        );
     }
 
-    let dripstoneThickness = blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS)
-    return dripstoneThickness == $DripstoneThickness.TIP || (bl && dripstoneThickness == $DripstoneThickness.TIP_MERGE)
-  }
+    function isTip(blockState, bl) {
+        if (!blockState["is(net.minecraft.world.level.block.Block)"](self)) {
+            return false;
+        }
 
-  function isValidPointedDripstonePlacement(levelReader, blockPos, direction) {
-    let supportPos = blockPos.relative(direction.getOpposite())
-    let supportState = levelReader.getBlockState(supportPos)
-    return supportState.isFaceSturdy(levelReader, supportPos, direction) || isPointedDripstoneWithDirection(supportState, direction)
-  }
-
-  function calculateTipDirection(levelReader, blockPos, direction) {
-      let direction2;
-      if (isValidPointedDripstonePlacement(levelReader, blockPos, direction)) {
-         direction2 = direction;
-      } else {
-         if (!isValidPointedDripstonePlacement(levelReader, blockPos, direction.getOpposite())) {
-            return null;
-         }
-
-         direction2 = direction.getOpposite();
-      }
-
-      return direction2;
-  }
-
-  function calculateDripstoneThickness(levelReader, blockPos, direction, bl) {
-    let direction2 = direction.getOpposite();
-    let blockState = levelReader.getBlockState(blockPos.relative(direction));
-    if (isPointedDripstoneWithDirection(blockState, direction2)) {
-        return !bl && blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS) != $DripstoneThickness.TIP_MERGE ? $DripstoneThickness.TIP : $DripstoneThickness.TIP_MERGE;
-    } else if (!isPointedDripstoneWithDirection(blockState, direction)) {
-        return $DripstoneThickness.TIP;
-    } else {
         let dripstoneThickness = blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS);
-        if (dripstoneThickness != $DripstoneThickness.TIP && dripstoneThickness != $DripstoneThickness.TIP_MERGE) {
-          let blockState2 = levelReader.getBlockState(blockPos.relative(direction2));
-          return !isPointedDripstoneWithDirection(blockState2, direction) ? $DripstoneThickness.BASE : $DripstoneThickness.MIDDLE;
+        return (
+            dripstoneThickness == $DripstoneThickness.TIP || (bl && dripstoneThickness == $DripstoneThickness.TIP_MERGE)
+        );
+    }
+
+    function isValidPointedDripstonePlacement(levelReader, blockPos, direction) {
+        let supportPos = blockPos.relative(direction.getOpposite());
+        let supportState = levelReader.getBlockState(supportPos);
+        return (
+            supportState.isFaceSturdy(levelReader, supportPos, direction) ||
+            isPointedDripstoneWithDirection(supportState, direction)
+        );
+    }
+
+    function calculateTipDirection(levelReader, blockPos, direction) {
+        let direction2;
+        if (isValidPointedDripstonePlacement(levelReader, blockPos, direction)) {
+            direction2 = direction;
         } else {
-          return $DripstoneThickness.FRUSTUM;
+            if (!isValidPointedDripstonePlacement(levelReader, blockPos, direction.getOpposite())) {
+                return null;
+            }
+
+            direction2 = direction.getOpposite();
+        }
+
+        return direction2;
+    }
+
+    function calculateDripstoneThickness(levelReader, blockPos, direction, bl) {
+        let direction2 = direction.getOpposite();
+        let blockState = levelReader.getBlockState(blockPos.relative(direction));
+        if (isPointedDripstoneWithDirection(blockState, direction2)) {
+            return !bl && blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS) != $DripstoneThickness.TIP_MERGE
+                ? $DripstoneThickness.TIP
+                : $DripstoneThickness.TIP_MERGE;
+        } else if (!isPointedDripstoneWithDirection(blockState, direction)) {
+            return $DripstoneThickness.TIP;
+        } else {
+            let dripstoneThickness = blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS);
+            if (dripstoneThickness != $DripstoneThickness.TIP && dripstoneThickness != $DripstoneThickness.TIP_MERGE) {
+                let blockState2 = levelReader.getBlockState(blockPos.relative(direction2));
+                return !isPointedDripstoneWithDirection(blockState2, direction)
+                    ? $DripstoneThickness.BASE
+                    : $DripstoneThickness.MIDDLE;
+            } else {
+                return $DripstoneThickness.FRUSTUM;
+            }
         }
     }
-  }
 
-  function isStalactite(blockState) {
-    return isPointedDripstoneWithDirection(blockState, Direction.DOWN);
-  }
-
-  function spawnFallingStalactite(blockState, serverLevel, blockPos) {
-    let mutableBlockPos = blockPos.mutable()
-    let blockState2 = blockState
-
-    while (isStalactite(blockState2)) {
-      let falling = $FallingBlockEntity.fall(serverLevel, mutableBlockPos, blockState2)
-      if (isTip(blockState2, true)) {
-        let size = Math.max(1 + blockPos.getY() - mutableBlockPos.getY(), 6)
-        falling.setHurtsEntities(0.25 * size, 10)
-        break
-      }
-      mutableBlockPos["move(net.minecraft.core.Direction)"](Direction.DOWN)
-      blockState2 = serverLevel.getBlockState(mutableBlockPos)
+    function isStalactite(blockState) {
+        return isPointedDripstoneWithDirection(blockState, Direction.DOWN);
     }
-  }
 
-  event.createCustom("kubejs:ice_spike", () => {
-    self = new JavaAdapter($PointedDripstoneBlock, {
-      animateTick(blockState, level, blockPos, randomSource) {},
-      randomTick(blockState, serverLevel, blockPos, randomSource) {},
+    function spawnFallingStalactite(blockState, serverLevel, blockPos) {
+        let mutableBlockPos = blockPos.mutable();
+        let blockState2 = blockState;
 
-      canSurvive(blockState, levelReader, blockPos) {
-        return isValidPointedDripstonePlacement(levelReader, blockPos, blockState.getValue(BlockProperties.VERTICAL_DIRECTION))
-      },
-
-      updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2) {
-        if (blockState.getValue(BlockProperties.WATERLOGGED)) {
-          levelAccessor.scheduleTick(blockPos, $Fluids.WATER, $Fluids.WATER.getTickDelay(levelAccessor))
+        while (isStalactite(blockState2)) {
+            let falling = $FallingBlockEntity.fall(serverLevel, mutableBlockPos, blockState2);
+            if (isTip(blockState2, true)) {
+                let size = Math.max(1 + blockPos.getY() - mutableBlockPos.getY(), 6);
+                falling.setHurtsEntities(0.25 * size, 10);
+                break;
+            }
+            mutableBlockPos["move(net.minecraft.core.Direction)"](Direction.DOWN);
+            blockState2 = serverLevel.getBlockState(mutableBlockPos);
         }
+    }
 
-        if (direction != Direction.UP && direction != Direction.DOWN) {
-          return blockState
-        } 
+    event
+        .create("kubejs:ice_crystal")
+        .copyPropertiesFrom("minecraft:amethyst_cluster")
+        .displayName("Ice Crystal")
+        .soundType("glass")
+        .hardness(1.5)
+        .resistance(1.5)
+        .property(BlockProperties.FACING)
+        .placementState((event) => event.set(BlockProperties.FACING, event.clickedFace))
+        .fullBlock(false)
+        .lightLevel(6 / 15)
+        .requiresTool(true)
+        .transparent(true)
+        .tagBlock("minecraft:mineable/pickaxe");
+    // .randomTick(event => {
+    //     let { block } = event;
+    //     if (block.down.block == Blocks.PACKED_ICE) {
+    //         block.level[playSound](null, block.pos, "kubejs:block.ice_crystal.ambient", "ambient", 1, 0.8);
+    //     }
+    // })
 
-        let direction2 = blockState.getValue(BlockProperties.VERTICAL_DIRECTION)
-        if (direction2 == Direction.DOWN && levelAccessor.getBlockTicks().hasScheduledTick(blockPos, blockState.getBlock())) {
-          return blockState
-        }
+    let brittleIceShatter = (level, pos, manhattan) => {
+        BlockPos.withinManhattan(pos, manhattan, 1, manhattan).forEach((breakPos) => {
+            let selectedBlock = level.getBlock(breakPos);
+            if (selectedBlock.id != "kubejs:brittle_ice") return;
 
-        if (direction == direction2.getOpposite() && !isValidPointedDripstonePlacement(levelAccessor, blockPos, direction2)) {
-          if (direction2 == Direction.DOWN) {
-            levelAccessor.scheduleTick(blockPos, this, 2);
-          } else {
-            levelAccessor.scheduleTick(blockPos, this, 1);
-          }
+            let age = parseInt(selectedBlock.properties.age);
+            let distance = breakPos.distManhattan(pos);
+            let damage = (2 * manhattan - distance) * 0.6 + Math.random();
 
-          return blockState
-        } else {
-          let merge = blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS) == $DripstoneThickness.TIP_MERGE
-          let dripstoneThickness = calculateDripstoneThickness(levelAccessor, blockPos, direction2, merge)
-          return blockState.setValue(BlockProperties.DRIPSTONE_THICKNESS, dripstoneThickness)
-        }
-      },
+            if (damage + age > 3) {
+                level.destroyBlock(breakPos, false, null, 1);
+            } else if (age < damage) {
+                selectedBlock.set(selectedBlock.id, { age: Math.floor(age + damage).toString() });
+            }
+        });
+    };
 
-      getStateForPlacement(blockPlaceContext) {
-        let level = blockPlaceContext.getLevel()
-        let pos = blockPlaceContext.getClickedPos()
-        let wanted = blockPlaceContext.getNearestLookingVerticalDirection().getOpposite()
-        let tip = calculateTipDirection(level, pos, wanted)
-        if (tip == null) return null
+    event
+        .create("kubejs:brittle_ice")
+        .copyPropertiesFrom("minecraft:ice")
+        .displayName("Brittle Ice")
+        .hardness(0.5)
+        .resistance(0.5)
+        .noDrops()
+        .property(BlockProperties.AGE_3)
+        .slipperiness(0.98)
+        .defaultTranslucent()
+        .tagBlock("minecraft:mineable/pickaxe")
+        .fallenOn((event) => {
+            let { level, block, pos, state } = event;
+            level.destroyBlock(pos, false, null, 1);
+            brittleIceShatter(level, pos, 3);
+        })
 
-        let merge = !blockPlaceContext.isSecondaryUseActive()
-        let thickness = calculateDripstoneThickness(level, pos, tip, merge)
-        return self.defaultBlockState()
-          .setValue(BlockProperties.VERTICAL_DIRECTION, tip)
-          .setValue(BlockProperties.DRIPSTONE_THICKNESS, thickness)
-          .setValue(BlockProperties.WATERLOGGED, $Boolean(level.getFluidState(pos).getType() == $Fluids.WATER))
-      },
+    event
+        .createCustom("kubejs:ice_spike", () => {
+            self = new JavaAdapter(
+                $PointedDripstoneBlock,
+                {
+                    animateTick(blockState, level, blockPos, randomSource) {},
+                    randomTick(blockState, serverLevel, blockPos, randomSource) {},
 
-      tick(blockState, serverLevel, blockPos, randomSource) {
-        if (isPointedDripstoneWithDirection(blockState, Direction.UP) && !isValidPointedDripstonePlacement(serverLevel, blockPos, Direction.UP)) {
-          serverLevel.destroyBlock(blockPos, true)
-        } else {
-          spawnFallingStalactite(blockState, serverLevel, blockPos)
-        }
-      }
-    },
-    $BlockBehaviourProperties.of()
-      .noOcclusion()
-      .dynamicShape()
-      .offsetType("xz")
-      .pushReaction("destroy")
-      .requiresCorrectToolForDrops()
-      .strength(5.0)
-      .explosionResistance(5.0)
-      .sound("glass")
-    )
-    return self
-  })
-  .tag("minecraft:mineable/pickaxe")
-})
+                    canSurvive(blockState, levelReader, blockPos) {
+                        return isValidPointedDripstonePlacement(
+                            levelReader,
+                            blockPos,
+                            blockState.getValue(BlockProperties.VERTICAL_DIRECTION),
+                        );
+                    },
+
+                    updateShape(blockState, direction, blockState2, levelAccessor, blockPos, blockPos2) {
+                        if (blockState.getValue(BlockProperties.WATERLOGGED)) {
+                            levelAccessor.scheduleTick(
+                                blockPos,
+                                $Fluids.WATER,
+                                $Fluids.WATER.getTickDelay(levelAccessor),
+                            );
+                        }
+
+                        if (direction != Direction.UP && direction != Direction.DOWN) {
+                            return blockState;
+                        }
+
+                        let direction2 = blockState.getValue(BlockProperties.VERTICAL_DIRECTION);
+                        if (
+                            direction2 == Direction.DOWN &&
+                            levelAccessor.getBlockTicks().hasScheduledTick(blockPos, blockState.getBlock())
+                        ) {
+                            return blockState;
+                        }
+
+                        if (
+                            direction == direction2.getOpposite() &&
+                            !isValidPointedDripstonePlacement(levelAccessor, blockPos, direction2)
+                        ) {
+                            if (direction2 == Direction.DOWN) {
+                                levelAccessor.scheduleTick(blockPos, this, 2);
+                            } else {
+                                levelAccessor.scheduleTick(blockPos, this, 1);
+                            }
+
+                            return blockState;
+                        } else {
+                            let merge =
+                                blockState.getValue(BlockProperties.DRIPSTONE_THICKNESS) ==
+                                $DripstoneThickness.TIP_MERGE;
+                            let dripstoneThickness = calculateDripstoneThickness(
+                                levelAccessor,
+                                blockPos,
+                                direction2,
+                                merge,
+                            );
+                            return blockState.setValue(BlockProperties.DRIPSTONE_THICKNESS, dripstoneThickness);
+                        }
+                    },
+
+                    getStateForPlacement(blockPlaceContext) {
+                        let level = blockPlaceContext.getLevel();
+                        let pos = blockPlaceContext.getClickedPos();
+                        let wanted = blockPlaceContext.getNearestLookingVerticalDirection().getOpposite();
+                        let tip = calculateTipDirection(level, pos, wanted);
+                        if (tip == null) return null;
+
+                        let merge = !blockPlaceContext.isSecondaryUseActive();
+                        let thickness = calculateDripstoneThickness(level, pos, tip, merge);
+                        return self
+                            .defaultBlockState()
+                            .setValue(BlockProperties.VERTICAL_DIRECTION, tip)
+                            .setValue(BlockProperties.DRIPSTONE_THICKNESS, thickness)
+                            .setValue(
+                                BlockProperties.WATERLOGGED,
+                                $Boolean(level.getFluidState(pos).getType() == $Fluids.WATER),
+                            );
+                    },
+
+                    tick(blockState, serverLevel, blockPos, randomSource) {
+                        if (
+                            isPointedDripstoneWithDirection(blockState, Direction.UP) &&
+                            !isValidPointedDripstonePlacement(serverLevel, blockPos, Direction.UP)
+                        ) {
+                            serverLevel.destroyBlock(blockPos, true);
+                        } else {
+                            spawnFallingStalactite(blockState, serverLevel, blockPos);
+                        }
+                    },
+                },
+                $BlockBehaviourProperties
+                    .of()
+                    .noOcclusion()
+                    .dynamicShape()
+                    .offsetType("xz")
+                    .pushReaction("destroy")
+                    .requiresCorrectToolForDrops()
+                    .strength(1.5)
+                    .explosionResistance(1.5)
+                    .sound("glass"),
+            );
+            return self;
+        })
+        .tag("minecraft:mineable/pickaxe");
+});
 
 // register the block item
-StartupEvents.registry("item", event => {
-  let $BlockItem = Java.loadClass("net.minecraft.world.item.BlockItem")
-  let $IProperties = Java.loadClass("net.minecraft.world.item.Item$Properties")
+StartupEvents.registry("item", (event) => {
+    let $BlockItem = Java.loadClass("net.minecraft.world.item.BlockItem");
+    let $IProperties = Java.loadClass("net.minecraft.world.item.Item$Properties");
 
-  event.createCustom("kubejs:ice_spike", () => new $BlockItem(Block.getBlock("kubejs:ice_spike"), new $IProperties()))
-})
+    event.createCustom(
+        "kubejs:ice_spike",
+        () => new $BlockItem(Block.getBlock("kubejs:ice_spike"), new $IProperties()),
+    );
+});

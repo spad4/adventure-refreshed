@@ -1,31 +1,61 @@
 {
-  "type": "minecraft:vegetation_patch",
-  "config": {
-    "depth": {
-      "type": "minecraft:uniform",
-      "max_inclusive": 2,
-      "min_inclusive": 1
-    },
-    "extra_bottom_block_chance": 0.0,
-    "extra_edge_column_chance": 0.3,
-    "ground_state": {
-      "type": "minecraft:simple_state_provider",
-      "state": {
-        "Name": "minecraft:packed_ice"
-      }
-    },
-    "replaceable": "#minecraft:overworld_carver_replaceables",
-    "surface": "floor",
-    "vegetation_chance": 0.08,
-    "vegetation_feature": {
-      "feature": "advref:ice_spike_floor",
-      "placement": []
-    },
-    "vertical_range": 5,
-    "xz_radius": {
-      "type": "minecraft:uniform",
-      "max_inclusive": 7,
-      "min_inclusive": 4
+    "type": "minecraft:vegetation_patch",
+    "config": {
+        "depth": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 2,
+            "min_inclusive": 1
+        },
+        "extra_bottom_block_chance": 0.0,
+        "extra_edge_column_chance": 0.3,
+        "ground_state": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+                "Name": "minecraft:packed_ice"
+            }
+        },
+        "replaceable": "#minecraft:overworld_carver_replaceables",
+        "surface": "floor",
+        "vegetation_chance": 0.08,
+        "vegetation_feature": {
+            "feature": {
+                "type": "minecraft:random_selector",
+                "config": {
+                    "default": {
+                        "feature": "advref:ice_spike_floor",
+                        "placement": []
+                    },
+                    "features": [
+                        {
+                            "feature": {
+                                "feature": {
+                                    "type": "minecraft:simple_block",
+                                    "config": {
+                                        "to_place": {
+                                            "type": "minecraft:simple_state_provider",
+                                            "state": {
+                                                "Name": "kubejs:ice_crystal",
+                                                "Properties": {
+                                                    "facing": "up"
+                                                }
+                                            }
+                                        }   
+                                    }
+                                },
+                                "placement": []
+                            },
+                            "chance": 0.025
+                        }
+                    ]
+                }
+            },
+            "placement": []
+        },
+        "vertical_range": 5,
+        "xz_radius": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 7,
+            "min_inclusive": 4
+        }
     }
-  }
 }

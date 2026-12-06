@@ -1,0 +1,5 @@
+{
+    "require_mods": "dungeonsdelight",
+    "targets": "kubejs:ice_crystal",
+    "colored_light": "#8FD8D8"
+}

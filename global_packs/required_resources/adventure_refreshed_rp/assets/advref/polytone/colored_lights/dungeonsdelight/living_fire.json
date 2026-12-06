@@ -1,0 +1,18 @@
+{
+    "require_mods": "dungeonsdelight",
+    "targets": [
+        "dungeonsdelight:living_campfire",
+        "dungeonsdelight:living_torch",
+        "dungeonsdelight:wall_living_torch",
+        "dungeonsdelight:living_lantern",
+        "dungeonsdelight:living_candle",
+        "dungeonsdelight:living_fire",
+        "dungeonsdelight:living_jack_o_lantern",
+        "dungeonsdelight:dungeon_stove"
+    ],
+    "colored_light": {
+        "color": "#5aff4a",
+        "radius": 11,
+        "brightness": "object.blockStateValue('lit') ? 1 : 0"
+    }
+}

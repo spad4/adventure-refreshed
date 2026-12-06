@@ -1,6 +1,6 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-12-04_00-52-14",
+  "config_datetime": "2026-12-06_01-56-00",
   "global": {
     "disable_all_placed_features": false
   },
@@ -100,6 +100,10 @@
     },
     {
       "name": "nomansland:oak_apple_01",
+      "is_disabled": true
+    },
+    {
+      "name": "rare_ice:rare_ice",
       "is_disabled": true
     },
     {

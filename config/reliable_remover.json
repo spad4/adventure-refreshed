@@ -971,6 +971,9 @@
     "darkerdepths:petrified_vertical_slab",
     "everycomp:hc/darkerdepths/petrified_drawer",
     "everycomp:hc/darkerdepths/petrified_shelf",
-    "everycomp:hc/quark/blossom_shelf"
+    "everycomp:hc/quark/blossom_shelf",
+    "everycomp:q/culturaldelights/lemon_hedge",
+    "everycomp:q/culturaldelights/avocado_hedge",
+    "darkerdepths:vertical_petrified_planks"
   ]
 }
