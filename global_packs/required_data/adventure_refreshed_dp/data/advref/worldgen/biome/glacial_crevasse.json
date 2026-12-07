@@ -8,8 +8,8 @@
     },
     "downfall": 0.4,
     "effects": {
-        "fog_color": 4210492,
-        "sky_color": 7907327,
+        "fog_color": 1332635,
+        "sky_color": 8364543,
         "foliage_color": 7631435,
         "grass_color": 8622426,
         "mood_sound": {
@@ -30,53 +30,32 @@
             },
             "probability": 0.01
         },
-        "water_color": 6913929,
-        "water_fog_color": 3820113
+        "water_color": 1332635,
+        "water_fog_color": 1332635
     },
     "features": [
         [],
-        [
-            "minecraft:lake_lava_underground",
-            "minecraft:lake_lava_surface"
-        ],
+        [],
         [
             "minecraft:amethyst_geode",
             "minecraft:large_dripstone"
         ],
-        [
-        ],
         [],
         [],
+        [],
         [
-            "minecraft:ore_dirt",
             "minecraft:ore_gravel",
-            "minecraft:ore_granite_upper",
-            "minecraft:ore_granite_lower",
-            "minecraft:ore_diorite_upper",
-            "minecraft:ore_diorite_lower",
-            "minecraft:ore_andesite_upper",
-            "minecraft:ore_andesite_lower",
-            "minecraft:ore_tuff",
-            "minecraft:ore_coal_upper",
-            "minecraft:ore_coal_lower",
-            "minecraft:ore_iron_upper",
-            "minecraft:ore_iron_middle",
-            "minecraft:ore_iron_small",
-            "minecraft:ore_gold",
-            "minecraft:ore_gold_lower",
-            "minecraft:ore_redstone",
-            "minecraft:ore_redstone_lower",
-            "minecraft:ore_diamond",
-            "minecraft:ore_diamond_medium",
-            "minecraft:ore_diamond_large",
-            "minecraft:ore_diamond_buried",
-            "minecraft:ore_lapis",
-            "minecraft:ore_lapis_buried",
-            "minecraft:ore_copper",
+            "advref:ores/shale_coal_lower",
+            "advref:ores/shale_copper",
+            "advref:ores/shale_iron_small",
+            "advref:ores/shale_gold",
+            "advref:ores/shale_lapis",
+            "advref:ores/shale_redstone",
             "minecraft:underwater_magma",
             "minecraft:disk_sand",
             "minecraft:disk_clay",
-            "minecraft:disk_gravel"
+            "minecraft:disk_gravel",
+            "advref:rare_ice"
         ],
         [
             "advref:glacial_crevasse_ceiling_vegetation",
@@ -152,15 +131,27 @@
         "misc": [],
         "monster": [
             {
+                "type": "spider_overhaul:ice_spider",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 1
+            },
+            {
                 "type": "minecraft:stray",
                 "maxCount": 4,
-                "minCount": 4,
-                "weight": 100
+                "minCount": 2,
+                "weight": 1
+            },
+            {
+                "type": "rottencreatures:frostbitten",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 1
             }
         ],
         "underground_water_creature": [],
         "water_ambient": [],
         "water_creature": []
     },
-    "temperature": 0.8
+    "temperature": 0.0
 }

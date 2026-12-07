@@ -1,0 +1,9 @@
+{
+    "values": [
+        "minecraft:clay",
+        "minecraft:mud",
+        "minecraft:moss_block",
+        "minecraft:air",
+        "#nomansland:ore_vein_replaceable"
+    ]
+}

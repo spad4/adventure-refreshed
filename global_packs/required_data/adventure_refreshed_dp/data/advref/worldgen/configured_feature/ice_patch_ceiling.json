@@ -14,7 +14,7 @@
                 "Name": "minecraft:packed_ice"
             }
         },
-        "replaceable": "#minecraft:overworld_carver_replaceables",
+        "replaceable": "#c:stones",
         "surface": "ceiling",
         "vegetation_chance": 0.08,
         "vegetation_feature": {

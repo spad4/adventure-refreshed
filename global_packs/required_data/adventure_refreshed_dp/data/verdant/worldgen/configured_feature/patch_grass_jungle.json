@@ -1,0 +1,98 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "state": {
+              "Name": "verdant:dense_grass"
+            },
+            "entries": [
+              {
+                "data": {
+                  "Name": "verdant:jungle_fern"
+                },
+                "weight": 40
+              },
+              {
+                "data": {
+                  "Name": "verdant:dense_grass"
+                },
+                "weight": 20
+              },
+              {
+                "data": {
+                  "Name": "verdant:monstera",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                },
+                "weight": 3
+              },
+              {
+                "data": {
+                  "Name": "verdant:salvia",
+                  "Properties": {
+                    "half": "lower"
+                  }
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:poker"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:anemone"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:dahlia"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:red_hibiscus"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:blue_hibiscus"
+                },
+                "weight": 1
+              },
+              {
+                "data": {
+                  "Name": "verdant:purple_hibiscus"
+                },
+                "weight": 1
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 96,
+    "xz_spread": 2,
+    "y_spread": 3
+  }
+}

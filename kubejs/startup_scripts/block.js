@@ -1,6 +1,4 @@
 // thank you _minimaxi
-const playSound =
-    "playSound(net.minecraft.world.entity.Entity,net.minecraft.core.BlockPos,net.minecraft.sounds.SoundEvent,net.minecraft.sounds.SoundSource,float,float)";
 
 StartupEvents.registry("block", (event) => {
     let $BlockBehaviourProperties = Java.loadClass("net.minecraft.world.level.block.state.BlockBehaviour$Properties");
@@ -101,22 +99,23 @@ StartupEvents.registry("block", (event) => {
         .create("kubejs:ice_crystal")
         .copyPropertiesFrom("minecraft:amethyst_cluster")
         .displayName("Ice Crystal")
+        .box(4, 0, 4, 12, 4, 12)
         .soundType("glass")
-        .hardness(1.5)
-        .resistance(1.5)
+        .hardness(0.5)
+        .requiresTool(true)
+        .resistance(0.5)
         .property(BlockProperties.FACING)
         .placementState((event) => event.set(BlockProperties.FACING, event.clickedFace))
         .fullBlock(false)
         .lightLevel(6 / 15)
-        .requiresTool(true)
         .transparent(true)
-        .tagBlock("minecraft:mineable/pickaxe");
-    // .randomTick(event => {
-    //     let { block } = event;
-    //     if (block.down.block == Blocks.PACKED_ICE) {
-    //         block.level[playSound](null, block.pos, "kubejs:block.ice_crystal.ambient", "ambient", 1, 0.8);
-    //     }
-    // })
+        .tagBlock("minecraft:mineable/pickaxe")
+        .randomTick((event) => {
+            let { block } = event;
+            if (block.down.id == "minecraft:packed_ice") {
+                block.level.playSound(null, block.pos, "kubejs:block.ice_crystal.ambient", "ambient");
+            }
+        });
 
     let brittleIceShatter = (level, pos, manhattan) => {
         BlockPos.withinManhattan(pos, manhattan, 1, manhattan).forEach((breakPos) => {
@@ -150,7 +149,7 @@ StartupEvents.registry("block", (event) => {
             let { level, block, pos, state } = event;
             level.destroyBlock(pos, false, null, 1);
             brittleIceShatter(level, pos, 3);
-        })
+        });
 
     event
         .createCustom("kubejs:ice_spike", () => {
@@ -158,7 +157,10 @@ StartupEvents.registry("block", (event) => {
                 $PointedDripstoneBlock,
                 {
                     animateTick(blockState, level, blockPos, randomSource) {},
-                    randomTick(blockState, serverLevel, blockPos, randomSource) {},
+                    randomTick(blockState, serverLevel, blockPos, randomSource) {
+                        // serverLevel.spawnParticles("minecraft:falling_water", true, blockPos.x, blockPos.y, blockPos.z, 0.2, 0.2, 0.2, 1, 0);
+                        // console.log("random :)" + !!serverLevel);
+                    },
 
                     canSurvive(blockState, levelReader, blockPos) {
                         return isValidPointedDripstonePlacement(
@@ -251,13 +253,66 @@ StartupEvents.registry("block", (event) => {
                     .offsetType("xz")
                     .pushReaction("destroy")
                     .requiresCorrectToolForDrops()
-                    .strength(1.5)
-                    .explosionResistance(1.5)
+                    .strength(0.5)
+                    .explosionResistance(0.5)
+                    // TODO: find out why making ice spikes tick randomly just straight up crashes the game
+                    // .randomTicks()
                     .sound("glass"),
             );
             return self;
         })
         .tag("minecraft:mineable/pickaxe");
+
+    let createOresForStone = (ores, tags, stone, hardness, resistance) => {
+        ores.forEach((ore, index) => {
+            event
+                .create(`kubejs:${stone}_${ore}_ore`)
+                .hardness(hardness)
+                .resistance(resistance)
+                .requiresTool()
+                .tagBlock([
+                    "nomansland:resonates_with_ritual_pickaxe",
+                    "minecraft:mineable/pickaxe",
+                    `c:ores/${ore}`,
+                    "c:ores",
+                    ].concat(tags[index]));
+        });
+    };
+
+    createOresForStone(
+        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
+        [
+            ["minecraft:coal_ores"],
+            ["minecraft:copper_ores"],
+            [
+                "minecraft:iron_ores",
+                "minecraft:needs_stone_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+            ],
+            [
+                "minecraft:gold_ores",
+                "minecraft:guarded_by_piglins",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            [
+                "minecraft:redstone_ores",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            ["minecraft:lapis_ores"],
+        ],
+        "shale",
+        3,
+        3,
+    );
 });
 
 // register the block item

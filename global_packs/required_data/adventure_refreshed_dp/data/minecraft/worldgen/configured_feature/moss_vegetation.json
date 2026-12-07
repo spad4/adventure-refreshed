@@ -1,0 +1,94 @@
+{
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "weight": 25,
+          "data": {
+            "Name": "minecraft:moss_carpet"
+          }
+        },
+        {
+          "weight": 50,
+          "data": {
+            "Name": "verdant:sporophyte"
+          }
+        },
+        {
+          "data": {
+            "Name": "verdant:jungle_fern"
+          },
+          "weight": 40
+        },
+        {
+          "data": {
+            "Name": "verdant:dense_grass"
+          },
+          "weight": 20
+        },
+        {
+          "weight": 10,
+          "data": {
+            "Name": "verdant:tall_sporophyte"
+          }
+        },
+        {
+          "data": {
+            "Name": "verdant:monstera",
+            "Properties": {
+              "half": "lower"
+            }
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "verdant:salvia",
+            "Properties": {
+              "half": "lower"
+            }
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:poker"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:anemone"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:dahlia"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:red_hibiscus"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:blue_hibiscus"
+          },
+          "weight": 1
+        },
+        {
+          "data": {
+            "Name": "verdant:purple_hibiscus"
+          },
+          "weight": 1
+        }
+      ]
+    }
+  }
+}

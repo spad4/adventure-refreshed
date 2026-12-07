@@ -1,6 +1,6 @@
 {
   "config_version": "2.0.17",
-  "config_datetime": "2026-12-06_01-56-00",
+  "config_datetime": "2026-12-07_15-48-10",
   "global": {
     "disable_all_placed_features": false
   },
@@ -159,6 +159,10 @@
       "is_disabled": true
     },
     {
+      "name": "spider_overhaul:spider_lily_pad",
+      "is_disabled": true
+    },
+    {
       "name": "supplementaries:cave_urns",
       "is_disabled": true
     },
@@ -168,6 +172,66 @@
     },
     {
       "name": "supplementaries:shore_barnacles",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:aloe_vera_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:boxwood_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:cattail_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:clover_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:conk_fungus",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:conk_fungus_surface",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:duckweed_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:mushgloom",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:phosphor_fungus",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:primrose_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:primrose_patch_swamp",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:saguaro",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:saguaro_patch",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:saguaro_small",
+      "is_disabled": true
+    },
+    {
+      "name": "verdant:shrub_patch",
       "is_disabled": true
     }
   ],

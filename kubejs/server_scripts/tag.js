@@ -511,13 +511,12 @@ ServerEvents.tags("block", event => {
         "#handcrafted:chairs",
         "#handcrafted:benches",
     ]);
-    event.add("advref:desert_stony_cliff_replaceables", [
-        "#c:sandstone/blocks",
-        "#minecraft:smelts_to_glass"
-    ])
-    // event.add("minecraft:deepslate_ore_replaceables", [
-    //     "minecraft:magma_block"
-    // ]);
+    event.add("minecraft:deepslate_ore_replaceables", [
+    ]);
+    event.add("minecraft:stone_ore_replaceables", [
+        "quark:shale",
+        "minecraft:calcite",
+    ]);
     // offgrid:can_offset,        blocks that can be offset from their regular position to align with a surface
     // offgrid:can_overlay,       blocks that can be placed with other blocks when they have space, every block is also included in can_offset
     // offgrid:facing_attaching,  blocks that attach to walls in the opposite direction their facing blockstate points, such as wall torches.
@@ -589,62 +588,11 @@ ServerEvents.tags("block", event => {
     event.add("minecraft:saplings", [
         "bountifulpears:pear_sapling"
     ])
-    event.add("advref:bonemealable", [
-        "#minecraft:tall_flowers",
-        "#minecraft:crops",
-        "#nomansland:bonemealable_flowers",
-        "spawn:broad_grass",
-        "#minecraft:saplings",
-        "#minecraft:underwater_bonemeals",
-        "minecraft:sea_pickle",
-        "minecraft:bamboo",
-        "minecraft:spore_blossom",
-        "minecraft:short_graass",
-        "minecraft:twisting_vines",
-        "minecraft:weeping_vines",
-        "minecraft:cave_vines",
-        "minecraft:glow_lichen",
-        "minecraft:fern",
-        "minecraft:big_dripleaf",
-        "minecraft:small_dripleaf",
-        "minecraft:pink_petals",
-        "minecraft:vine",
-        "minecraft:hanging_roots",
-        "minecraft:kelp",
-        "minecraft:crimson_fungus",
-        "minecraft:warped_fungus",
-        "bountifulfares:palm_sapling",
-        "nomansland:reeds",
-        "nomansland:grass_sprouts",
-        "nomansland:oat_grass",
-        "nomansland:frosted_grass",
-        "nomansland:reeds",
-        "nomansland:pickleweed",
-        "nomansland:barrel_cactus",
-        "nomansland:succulent",
-        "nomansland:shelf_mushroom",
-        "nomansland:aconite",
-        "nomansland:yellow_lupine",
-        "nomansland:pink_lupine",
-        "nomansland:blue_lupine",
-        "nomansland:red_lupine",
-        "nomansland:lavender_bush",
-        "nomansland:starflower",
-        "nomansland:white_flowerbed",
-        "nomansland:violet_flowerbed",
-        "nomansland:blue_flowerbed",
-        "nomansland:yellow_flowerbed",
-        "nomansland:red_flowerbed",
-        "nomansland:ground_ivy",
-        "nomansland:clover_patch",
-        "nomansland:rafflesia",
-        "spawn:tropical_wildflowers",
-        "bountifulfares:chamomile_flowers",
-        "bountifulfares:honeysuckle",
-        "bountifulfares:violet_bellflower",
-        "c:mushrooms",
-        "farmersdelight:sandy_shrub",
-        "farmersdelight:rice",
+    event.add("minecraft:overworld_carver_replaceables", [
+        "kubejs:brittle_ice",
+    ])
+    event.add("minecraft:ice", [
+        "kubejs:brittle_ice",
     ])
     event.remove("advref:bonemealable", [
         "minecraft:pitcher_plant",
