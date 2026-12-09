@@ -1,0 +1,67 @@
+[
+  {
+    "user": {
+      "type": "player",
+      "name": "spad4",
+      "uniqueId": "b346fa64-b960-4c93-98cc-25231895a8b9"
+    },
+    "time": 1796782433336,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/GfjwwTyakn"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "spad4",
+      "uniqueId": "b346fa64-b960-4c93-98cc-25231895a8b9"
+    },
+    "time": 1796782193630,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/YD3h0d48qd"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "spad4",
+      "uniqueId": "b346fa64-b960-4c93-98cc-25231895a8b9"
+    },
+    "time": 1796781853242,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/926oMaRdK5"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "spad4",
+      "uniqueId": "b346fa64-b960-4c93-98cc-25231895a8b9"
+    },
+    "time": 1796779725310,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/3yWRueVK8X"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "spad4",
+      "uniqueId": "b346fa64-b960-4c93-98cc-25231895a8b9"
+    },
+    "time": 1796779382232,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/C5AMy0fYcu"
+    }
+  }
+]

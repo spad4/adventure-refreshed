@@ -12,7 +12,7 @@
         },
         "replaceable": "#minecraft:moss_replaceable",
         "surface": "floor",
-        "vegetation_chance": 0.75,
+        "vegetation_chance": 0.3,
         "vegetation_feature": {
             "feature": "minecraft:moss_vegetation",
             "placement": []

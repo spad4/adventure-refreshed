@@ -5,13 +5,13 @@
       "type": "minecraft:weighted_state_provider",
       "entries": [
         {
-          "weight": 25,
+          "weight": 15,
           "data": {
             "Name": "minecraft:moss_carpet"
           }
         },
         {
-          "weight": 50,
+          "weight": 25,
           "data": {
             "Name": "verdant:sporophyte"
           }
@@ -20,16 +20,16 @@
           "data": {
             "Name": "verdant:jungle_fern"
           },
-          "weight": 40
+          "weight": 20
         },
         {
           "data": {
             "Name": "verdant:dense_grass"
           },
-          "weight": 20
+          "weight": 10
         },
         {
-          "weight": 10,
+          "weight": 5,
           "data": {
             "Name": "verdant:tall_sporophyte"
           }
