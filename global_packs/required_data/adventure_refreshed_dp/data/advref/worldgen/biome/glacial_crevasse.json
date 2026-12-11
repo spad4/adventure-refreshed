@@ -81,14 +81,7 @@
     "has_precipitation": true,
     "spawn_costs": {},
     "spawners": {
-        "ambient": [
-            {
-                "type": "minecraft:bat",
-                "maxCount": 8,
-                "minCount": 8,
-                "weight": 10
-            }
-        ],
+        "ambient": [],
         "axolotls": [],
         "creature": [
             {
@@ -131,19 +124,19 @@
         "misc": [],
         "monster": [
             {
-                "type": "spider_overhaul:ice_spider",
+                "type": "minecraft:spider",
                 "maxCount": 4,
                 "minCount": 2,
                 "weight": 1
             },
             {
-                "type": "minecraft:stray",
+                "type": "minecraft:skeleton",
                 "maxCount": 4,
                 "minCount": 2,
                 "weight": 1
             },
             {
-                "type": "rottencreatures:frostbitten",
+                "type": "minecraft:husk",
                 "maxCount": 4,
                 "minCount": 2,
                 "weight": 1

@@ -171,6 +171,7 @@ ServerEvents.tags("item", event => {
         "creaturefeature:solar_shard",
         "quark:pickarang",
         "quark:flamarang",
+        "farmersdelight:rotten_tomato",
     ]);
     // event.add("advref:permanent_fuel", [
     //     "nomansland:resin",

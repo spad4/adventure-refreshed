@@ -14,4 +14,8 @@ ServerEvents.tags("entity_type", (event) => {
         "spider_overhaul:ice_snowball",
         "spider_overhaul:cactus_spine",
     ]);
+    event.add("dungeonsdelight:scavenging_rotten_tripe", [
+        "rottencreatures:frostbitten",
+        "creaturefeature:blossom",
+    ]);
 });
