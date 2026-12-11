@@ -1,5 +1,4 @@
 // thank you _minimaxi
-
 StartupEvents.registry("block", (event) => {
     let $BlockBehaviourProperties = Java.loadClass("net.minecraft.world.level.block.state.BlockBehaviour$Properties");
     let $Fluids = Java.loadClass("net.minecraft.world.level.material.Fluids");
@@ -94,64 +93,6 @@ StartupEvents.registry("block", (event) => {
             blockState2 = serverLevel.getBlockState(mutableBlockPos);
         }
     }
-
-    event
-        .create("kubejs:ice_crystal")
-        .copyPropertiesFrom("minecraft:amethyst_cluster")
-        .displayName("Ice Crystal")
-        .box(4, 0, 4, 12, 4, 12)
-        .soundType("glass")
-        .hardness(0.5)
-        .requiresTool(true)
-        .resistance(0.5)
-        .property(BlockProperties.FACING)
-        .placementState((event) => event.set(BlockProperties.FACING, event.clickedFace))
-        .fullBlock(false)
-        .waterlogged()
-        .lightLevel(6 / 15)
-        .transparent(true)
-        .tagBlock("minecraft:mineable/pickaxe")
-        .notSolid()
-        .randomTick((event) => {
-            let { block } = event;
-            if (block.down.id == "minecraft:packed_ice") {
-                block.level.playSound(null, block.pos, "kubejs:block.ice_crystal.ambient", "ambient");
-            }
-        });
-
-    let brittleIceShatter = (level, pos, manhattan) => {
-        BlockPos.withinManhattan(pos, manhattan, 1, manhattan).forEach((breakPos) => {
-            let selectedBlock = level.getBlock(breakPos);
-            if (selectedBlock.id != "kubejs:brittle_ice") return;
-
-            let age = parseInt(selectedBlock.properties.age);
-            let distance = breakPos.distManhattan(pos);
-            let damage = (2 * manhattan - distance) * 0.6 + Math.random();
-
-            if (damage + age > 3) {
-                level.destroyBlock(breakPos, false, null, 1);
-            } else if (age < damage) {
-                selectedBlock.set(selectedBlock.id, { age: Math.floor(age + damage).toString() });
-            }
-        });
-    };
-
-    event
-        .create("kubejs:brittle_ice")
-        .copyPropertiesFrom("minecraft:ice")
-        .displayName("Brittle Ice")
-        .hardness(0.5)
-        .resistance(0.5)
-        .noDrops()
-        .property(BlockProperties.AGE_3)
-        .slipperiness(0.98)
-        .defaultTranslucent()
-        .tagBlock("minecraft:mineable/pickaxe")
-        .fallenOn((event) => {
-            let { level, block, pos, state } = event;
-            level.destroyBlock(pos, false, null, 1);
-            brittleIceShatter(level, pos, 3);
-        });
 
     event
         .createCustom("kubejs:ice_spike", () => {
@@ -264,98 +205,8 @@ StartupEvents.registry("block", (event) => {
             return self;
         })
         .tag("minecraft:mineable/pickaxe");
-
-    let createOresForStone = (ores, tags, stone, hardness, resistance) => {
-        ores.forEach((ore, index) => {
-            event
-                .create(`kubejs:${stone}_${ore}_ore`)
-                .hardness(hardness)
-                .resistance(resistance)
-                .requiresTool()
-                .tagBlock(
-                    [
-                        "nomansland:resonates_with_ritual_pickaxe",
-                        "minecraft:mineable/pickaxe",
-                        `c:ores/${ore}`,
-                        "c:ores",
-                    ].concat(tags[index]),
-                );
-        });
-    };
-
-    createOresForStone(
-        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
-        [
-            ["minecraft:coal_ores"],
-            ["minecraft:copper_ores"],
-            [
-                "minecraft:iron_ores",
-                "minecraft:needs_stone_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-            ],
-            [
-                "minecraft:gold_ores",
-                "minecraft:guarded_by_piglins",
-                "nomansland:incorrect_for_ritual_tool",
-                "minecraft:needs_iron_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-                "minecraft:incorrect_for_stone_tool",
-            ],
-            [
-                "minecraft:redstone_ores",
-                "nomansland:incorrect_for_ritual_tool",
-                "minecraft:needs_iron_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-                "minecraft:incorrect_for_stone_tool",
-            ],
-            ["minecraft:lapis_ores"],
-        ],
-        "shale",
-        3,
-        3,
-    );
-
-    createOresForStone(
-        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
-        [
-            ["minecraft:coal_ores"],
-            ["minecraft:copper_ores"],
-            [
-                "minecraft:iron_ores",
-                "minecraft:needs_stone_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-            ],
-            [
-                "minecraft:gold_ores",
-                "minecraft:guarded_by_piglins",
-                "nomansland:incorrect_for_ritual_tool",
-                "minecraft:needs_iron_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-                "minecraft:incorrect_for_stone_tool",
-            ],
-            [
-                "minecraft:redstone_ores",
-                "nomansland:incorrect_for_ritual_tool",
-                "minecraft:needs_iron_tool",
-                "minecraft:incorrect_for_wooden_tool",
-                "minecraft:incorrect_for_gold_tool",
-                "minecraft:incorrect_for_stone_tool",
-            ],
-            ["minecraft:lapis_ores"],
-        ],
-        "jasper",
-        3,
-        3,
-    );
-
 });
 
-// register the block item
 StartupEvents.registry("item", (event) => {
     let $BlockItem = Java.loadClass("net.minecraft.world.item.BlockItem");
     let $IProperties = Java.loadClass("net.minecraft.world.item.Item$Properties");

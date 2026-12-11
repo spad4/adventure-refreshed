@@ -1,0 +1,89 @@
+StartupEvents.registry("block", (event) => {
+    let createOresForStone = (ores, tags, stone, hardness, resistance) => {
+        ores.forEach((ore, index) => {
+            event
+                .create(`kubejs:${stone}_${ore}_ore`)
+                .hardness(hardness)
+                .resistance(resistance)
+                .requiresTool()
+                .tagBlock(
+                    [
+                        "nomansland:resonates_with_ritual_pickaxe",
+                        "minecraft:mineable/pickaxe",
+                        `c:ores/${ore}`,
+                        "c:ores",
+                    ].concat(tags[index]),
+                );
+        });
+    };
+
+    createOresForStone(
+        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
+        [
+            ["minecraft:coal_ores"],
+            ["minecraft:copper_ores"],
+            [
+                "minecraft:iron_ores",
+                "minecraft:needs_stone_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+            ],
+            [
+                "minecraft:gold_ores",
+                "minecraft:guarded_by_piglins",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            [
+                "minecraft:redstone_ores",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            ["minecraft:lapis_ores"],
+        ],
+        "shale",
+        3,
+        3,
+    );
+
+    createOresForStone(
+        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
+        [
+            ["minecraft:coal_ores"],
+            ["minecraft:copper_ores"],
+            [
+                "minecraft:iron_ores",
+                "minecraft:needs_stone_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+            ],
+            [
+                "minecraft:gold_ores",
+                "minecraft:guarded_by_piglins",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            [
+                "minecraft:redstone_ores",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            ["minecraft:lapis_ores"],
+        ],
+        "jasper",
+        3,
+        3,
+    );
+});
