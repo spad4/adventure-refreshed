@@ -44,6 +44,7 @@ const PLACEABLE_OVERRIDES = [
     "dungeonsdelight:wardenzola",
     "farmersdelight:canvas",
     "minecraft:pumpkin_pie",
+    "minecraft:breeze_rod",
 ];
 
 const QUARK_POTTABLE = [

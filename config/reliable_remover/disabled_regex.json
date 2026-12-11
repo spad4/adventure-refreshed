@@ -1,0 +1,17 @@
+[
+    {
+        "action": "remove",
+        "patterns": [
+            "/verdant:.*_leaf_pile/",
+            "/verdant:.*_primrose/",
+            "/.*hollow.*(log|stem)/",
+            "/.*vertical_slab/",
+            "/(handcrafted:|everycomp:hc).*(shelf|drawer|cupboard|dining_bench)/",
+            "/(another_furniture:|everycomp:af).*table/",
+            "/(quark:|everycomp:q|darkerdepths:).*(hedge|post|bookshelf|leaf_carpet)/",
+            "/.*vertical_.*_planks/",
+            "/.*_nightstand/",
+            "/(bountifulfares|delicate_dyes).*tiffin/"
+        ]
+    }
+]
