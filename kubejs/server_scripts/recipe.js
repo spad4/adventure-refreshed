@@ -617,7 +617,7 @@ ServerEvents.recipes(event => {
     replaceWithAging("culturaldelights:margarita", 1, [
         "culturaldelights:tequila",
         "culturaldelights:lemon_liqueur",
-        "culturaldelights:salt",
+        "spelunkery:salt",
         "minecraft:ice",
         "bountifulfares:lemon",
         "bountifulfares:lemon",
@@ -636,7 +636,7 @@ ServerEvents.recipes(event => {
         "bountifulfares:flour",
         "bountifulfares:lemon",
         "minecraft:sugar",
-        "culturaldelights:salt",
+        "spelunkery:salt",
         "minecraft:poppy",
     ], TEN_SECONDS)
 
@@ -685,7 +685,7 @@ ServerEvents.recipes(event => {
         "culturaldelights:corn_kernels",
         "culturaldelights:corn_kernels",
         "culturaldelights:butter",
-        "culturaldelights:salt",
+        "spelunkery:salt",
     ], 1, "minecraft:bucket", TEN_SECONDS)
 
     addCuttingSimple("culturaldelights:rustic_loaf_slice", "bountifulfares:artisan_bread", 7, "#c:tools/knife")
@@ -960,7 +960,7 @@ ServerEvents.recipes(event => {
         "bountifulfares:flour",
         "bountifulfares:flour",
         "bountifulfares:flour",
-        "culturaldelights:salt",
+        "spelunkery:salt",
     ])
     replaceWithBaking("bountifulfares:walnut_cookie", 4, [
         "nomansland:walnuts",
@@ -1254,14 +1254,14 @@ ServerEvents.recipes(event => {
         "bountifulfares:spongekin_slice",
         "bountifulfares:spongekin_slice",
         "culturaldelights:vinegar",
-        "culturaldelights:salt",
+        "spelunkery:salt",
     ], TEN_SECONDS, AGING_TEMP.HOT)
 
     replaceWithAging("bountifulfares:pickled_beetroot", 2, [
         "minecraft:beetroot",
         "minecraft:sugar",
         "culturaldelights:vinegar",
-        "culturaldelights:salt",
+        "spelunkery:salt",
     ], TEN_SECONDS, AGING_TEMP.HOT)
 
     replaceWithAging("bountifulfares:elderberry_wine_bottle", 1, [
