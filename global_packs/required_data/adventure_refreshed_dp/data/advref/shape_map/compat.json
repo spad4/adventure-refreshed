@@ -10,6 +10,11 @@
         "/(?<ns>.+):(?<wood>.+)_door/": [
             "everycomp:af/${ns}/${wood}_shutter"
         ],
+        "/(?<ns>.+):(?<wood>.+)_fence/": [
+            "everycomp:af/${ns}/${wood}_fence_gate",
+            "everycomp:bf/${ns}/${wood}_pickets",
+            "everycomp:bf/${ns}/${wood}_trellis"
+        ],
         "/minecraft:(?<wood>.+)_fence/": [
             "minecraft:${wood}_fence_gate",
             "bountifulfares:${wood}_pickets",
@@ -22,9 +27,6 @@
         ],
         "/farmersdelight:(?<wood>.+)_fence/": [
             "farmersdelight:${wood}_fence_gate"
-        ],
-        "/culturaldelights:(?<wood>.+)_fence/": [
-            "culturaldelights:${wood}_fence_gate"
         ],
         "/culturaldelights:(?<wood>.+)_fence/": [
             "culturaldelights:${wood}_fence_gate",
@@ -51,11 +53,13 @@
             "everycomp:bf/spawn/${wood}_pickets",
             "everycomp:bf/spawn/${wood}_trellis"
         ],
+        "/darkerdepths:(?<wood>.+)_fence/": [
+            "darkerdepths:${wood}_fence_gate",
+            "everycomp:bf/darkerdepths/${wood}_pickets",
+            "everycomp:bf/darkerdepths/${wood}_trellis"
+        ],
         "minecraft:oak_fence": [
             "bountifulfares:trellis"
-        ],
-        "nomansland:walnut_fence": [
-            "nomansland:walnut_fence_gate"
         ],
         "/(?<ns>[^:]+):(?<wood>.+)_sign/": [
             "${ns}:${wood}_hanging_sign",
@@ -81,11 +85,11 @@
         "minecraft:chest": [
             "minecraft:barrel"
         ],
-        "/nomansland:trimmed_(?<material>.+)_planks/": [
+        "/(?<ns>.+):trimmed_(?<material>.+)_planks/": [
             "handcrafted:${material}_corner_trim",
             "handcrafted:${material}_pillar_trim",
-            "everycomp:hc/nomansland/${material}_corner_trim",
-            "everycomp:hc/nomansland/${material}_pillar_trim"
+            "everycomp:hc/${ns}/${material}_corner_trim",
+            "everycomp:hc/${ns}/${material}_pillar_trim"
         ],
         "/everycomp:nml/(?<ns>.+)/trimmed_(?<material>.+)_planks/": [
             "everycomp:hc/${ns}/${material}_corner_trim",
@@ -161,6 +165,9 @@
         ],
         "everycomp:af/quark/azalea_drawer": [
             "everycomp:fd/quark/azalea_cabinet"
+        ],
+        "everycomp:af/darkerdepths/petrified_drawer": [
+            "everycomp:fd/darkerdepths/petrified_cabinet"
         ],
         "everycomp:af/culturaldelights/beanstalk_drawer": [
             "culturaldelights:beanstalk_cabinet"

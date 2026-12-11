@@ -1001,6 +1001,12 @@
     "verdant:grilled_portabella",
     "everycomp:q/darkerdepths/hollow_petrified_log",
     "minecraft:shield",
-    "rottencreatures:frozen_rotten_flesh"
+    "rottencreatures:frozen_rotten_flesh",
+    "verdant:conk_fungus",
+    "darkerdepths:rope",
+    "everycomp:hc/darkerdepths/petrified_dining_bench",
+    "everycomp:hc/darkerdepths/petrified_nightstand",
+    "everycomp:hc/darkerdepths/petrified_cupboard",
+    "everycomp:af/darkerdepths/petrified_table"
   ]
 }

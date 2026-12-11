@@ -20,6 +20,9 @@
 			ancient = true
 			blossom = true
 
+		[types.wood_type.culturaldelights]
+			beanstalk = true
+
 		[types.leaves_type.nomansland]
 			autumnal_oak = true
 			frosted = true
@@ -61,6 +64,12 @@
 			yellow_blossom = true
 			red_blossom = true
 
+		[types.leaves_type.culturaldelights]
+			avocado = true
+			fruiting_avocado = true
+			lemon = true
+			fruiting_lemon = true
+
 		[types.cake.bountifulfares]
 			coconut_cake = true
 			cocoa_cake = true
@@ -77,6 +86,9 @@
 
 		[types.lantern.dungeonsdelight]
 			living_lantern = true
+
+		[types.lantern.supplementaries]
+			redstone_lantern = true
 
 		[entries.wood_type.another_furniture]
 			drawer = true
