@@ -1,0 +1,40 @@
+{
+    "type": "largestructlib:density_sampler",
+    "config": {
+        "min_y": -32,
+        "function": "advref:veins",
+        "samples": [
+            {
+                "minimum": -0.05,
+                "maximum": 0.0,
+                "state_provider": {
+                    "type": "minecraft:weighted_state_provider",
+                    "entries": [
+                        {
+                            "weight": 3,
+                            "data": {
+                                "Name": "minecraft:mangrove_roots"
+                            }
+                        },
+                        {
+                            "weight": 1,
+                            "data": {
+                                "Name": "minecraft:air"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "minimum": -0.08,
+                "maximum": -0.05,
+                "state_provider": {
+                    "type": "minecraft:simple_state_provider",
+                    "state": {
+                        "Name": "spelunkery:tangle_roots_block"
+                    }
+                }
+            }
+        ]
+    }
+}

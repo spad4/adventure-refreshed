@@ -1,7 +1,7 @@
 {
   "type": "lithostitched:replace_partially",
   "dimension": "minecraft:overworld",
-  "targets": "#nomansland:caves",
+  "targets": "#advref:caves",
   "region": "lithostitched:overworld",
   "replacement": "minecraft:lush_caves",
   "parameters": {
@@ -13,7 +13,7 @@
       "max_inclusive": 0.55
     },
     "humidity": {
-      "min_inclusive": 0.3,
+      "min_inclusive": 0.25,
       "max_inclusive": 1.0
     },
     "y": {

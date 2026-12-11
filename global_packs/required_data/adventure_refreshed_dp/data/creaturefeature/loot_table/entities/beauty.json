@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "rolls": {
+        "min": 0,
+        "max": 2
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "verdant:poker"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "verdant:anemone"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "verdant:dahlia"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "verdant:red_hibiscus"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "verdant:blue_hibiscus"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "verdant:purple_hibiscus"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "creaturefeature:entities/beauty"
+}

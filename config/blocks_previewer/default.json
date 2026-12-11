@@ -1,8 +1,8 @@
 {
   "general": {
     "preview": {
-      "enable_mod": true,
-      "toggle_preview": false,
+      "enable_mod": false,
+      "toggle_preview": true,
       "hold_preview": false
     },
     "rendering": {

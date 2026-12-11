@@ -1,0 +1,18 @@
+{
+    "feature": "advref:lush_caves_roots",
+    "placement": [
+        {
+            "type": "minecraft:count",
+            "count": 1
+        },
+        {
+            "type": "minecraft:height_range",
+            "height": {
+                "absolute": 32
+            }
+        },
+        {
+            "type": "minecraft:biome"
+        }
+    ]
+}

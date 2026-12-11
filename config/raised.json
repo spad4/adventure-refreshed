@@ -418,6 +418,17 @@
       },
       "sync": "supplementaries:slimed"
     },
+    "veil_origins:origin_hud": {
+      "displacement": {
+        "x": 0,
+        "y": 0
+      },
+      "direction": {
+        "x": "NONE",
+        "y": "NONE"
+      },
+      "sync": "veil_origins:origin_hud"
+    },
     "yungscavebiomes:buffeted": {
       "displacement": {
         "x": 0,

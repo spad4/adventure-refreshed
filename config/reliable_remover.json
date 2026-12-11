@@ -448,8 +448,6 @@
     "quark:nether_brick_fence_gate",
     "quark:limestone",
     "quark:polished_limestone",
-    "quark:jasper",
-    "quark:polished_jasper",
     "quark:obsidian_pressure_plate",
     "quark:permafrost",
     "quark:permafrost_bricks",
@@ -614,9 +612,6 @@
     "quark:waxed_cut_copper_vertical_slab",
     "quark:cut_copper_vertical_slab",
     "quark:red_blossom_leaf_carpet",
-    "quark:jasper_pillar",
-    "quark:chiseled_jasper_bricks",
-    "quark:jasper_bricks",
     "quark:limestone_pillar",
     "quark:chiseled_limestone_bricks",
     "quark:limestone_bricks",
@@ -1003,6 +998,8 @@
     "verdant:light_gray_primrose",
     "verdant:gray_primrose",
     "verdant:black_primrose",
-    "verdant:grilled_portabella"
+    "verdant:grilled_portabella",
+    "everycomp:q/darkerdepths/hollow_petrified_log",
+    "minecraft:shield"
   ]
 }

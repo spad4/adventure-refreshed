@@ -28,11 +28,11 @@
     "features": [
         [],
         [
+            "advref:lush_caves_roots",
             "minecraft:lake_lava_underground",
             "minecraft:lake_lava_surface"
         ],
         [
-            "advref:lush_caves_roots",
             "minecraft:amethyst_geode",
             "advref:tangle_spider_nest"
         ],

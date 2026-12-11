@@ -1,0 +1,8 @@
+{
+    "condition": {
+        "type": "nomansland:entity_conditional",
+        "entity": "spawn:dodo"
+    },
+    "weight": 1,
+    "text": "Ah,/ that// raucous bird!// Their/ incessant/ prattling draws the/ ire of all.//\nEven in our time,/ we worried for their/ survival.//\nA pleasant surprise, that they are/ still around."
+}
