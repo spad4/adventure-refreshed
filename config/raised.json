@@ -385,6 +385,28 @@
       },
       "sync": "nostalgic_tweaks:stamina"
     },
+    "notsoshrimple:crayfish_energy": {
+      "displacement": {
+        "x": 0,
+        "y": 0
+      },
+      "direction": {
+        "x": "NONE",
+        "y": "NONE"
+      },
+      "sync": "notsoshrimple:crayfish_energy"
+    },
+    "notsoshrimple:crayfish_skills": {
+      "displacement": {
+        "x": 0,
+        "y": 0
+      },
+      "direction": {
+        "x": "NONE",
+        "y": "NONE"
+      },
+      "sync": "notsoshrimple:crayfish_skills"
+    },
     "supplementaries:cannon_charge": {
       "displacement": {
         "x": 0,

@@ -1,0 +1,100 @@
+	#Natural spawning settings grouped by creature.
+	[general.spawning]
+
+		#Crayfish natural spawning settings.
+		[general.spawning.crayfish]
+			#Enable natural Crayfish spawning from biome spawn rules. Bucket of Bait summoning is not affected.
+			naturalCrayfishSpawning = true
+			#Natural Crayfish spawn roll. Higher number = lower chance. 0 = every valid spawn attempt.
+			# Default: 4
+			# Range: > 0
+			crayfishSpawnRolls = 4
+
+		#Crab natural spawning settings.
+		[general.spawning.crab]
+			#Enable natural Crab spawning from biome spawn rules.
+			naturalCrabSpawning = true
+			#Cooldown in ticks after a successful natural Crab spawn in a local area. 0 = disabled. 24000 = one Minecraft day.
+			# Default: 24000
+			# Range: > 0
+			naturalCrabSpawnCooldownTicks = 24000
+			#Width and length in blocks of the local area affected by natural Crab spawn cooldown.
+			# Default: 96
+			# Range: > 1
+			naturalCrabSpawnCooldownAreaSize = 96
+			#Natural Crab spawn roll. Higher number = lower chance. 0 = every valid spawn attempt.
+			# Default: 6
+			# Range: > 0
+			crabSpawnRolls = 6
+
+		#Maneater Shell shipwreck and optional natural spawning settings.
+		[general.spawning.maneater]
+			#Allow Maneater Shells to spawn naturally in their configured ocean/beach biomes. Shipwreck spawning is not affected.
+			allowManeaterSpawningOutsideShipwrecks = false
+			#Natural spawn roll outside shipwrecks. Higher number = lower chance. 0 = every valid spawn attempt. Only used when outside-shipwreck spawning is enabled.
+			# Default: 10
+			# Range: > 0
+			maneaterRolls = 10
+			#Enable Maneater Shell spawning near shipwrecks. Natural spawning outside shipwrecks is not affected.
+			maneaterShipwreckSpawning = true
+			#Chance in percent that a discovered shipwreck spawns Maneater Shells after a valid water position is found.
+			# Default: 100
+			# Range: 0 ~ 100
+			maneaterShipwreckSpawnChance = 100
+			#Chance in percent to spawn one Maneater Shell instead of two when a shipwreck spawn succeeds.
+			# Default: 70
+			# Range: 0 ~ 100
+			maneaterShipwreckOneCountChance = 70
+			#Extra block padding around a shipwreck bounding box used when searching for water spawn positions.
+			# Default: 8
+			# Range: 0 ~ 64
+			maneaterShipwreckSearchPadding = 8
+
+	#Crayfish bait, taming, and presentation settings.
+	[general.crayfish]
+		#Chance in percent for a thrown Bucket of Bait to summon a Crayfish.
+		# Default: 80
+		# Range: 0 ~ 100
+		crayfishBaitSummonChance = 80
+		#Chance in percent for one Sea Snack to tame an untamed Crayfish.
+		# Default: 25
+		# Range: 0 ~ 100
+		crayfishTameChance = 25
+		#Play the blue lobster meme sound at 200% volume when a blue Crayfish appears.
+		playBlueLobsterSpawnSound = true
+
+	[general.smithing]
+		#Changes the maximum amount of damage granted by somber smithing stones. -1 = uncapped; otherwise must be at least 1.
+		# Default: -1
+		# Range: > -1
+		somberCap = -1
+		#Changes the maximum amount of extra durability granted by smithing stones. -1 = uncapped; otherwise must be at least 10.
+		# Default: -1
+		# Range: > -1
+		smithingCap = -1
+
+	[general.crabDebug]
+		#Master toggle for crab debug tools. Keep disabled for production gameplay.
+		enableCrabDebug = false
+		#Render crab combat hitboxes on the client while crab debug is enabled.
+		renderCrabHitboxes = false
+		#Render crab state text above the crab while crab debug is enabled.
+		renderCrabState = false
+		#Render estimated client-side crab attack ticks while crab debug is enabled.
+		renderCrabAttackTicks = false
+		#Render crab target info above the crab while crab debug is enabled.
+		renderCrabTargetInfo = false
+
+	[general.crayfishDebug]
+		#Master toggle for crayfish debug tools. Keep disabled for production gameplay.
+		enableCrayfishDebug = false
+		#Render crayfish combat hitboxes on the client while crayfish debug is enabled.
+		renderCrayfishHitboxes = false
+		#Render crayfish animation state text above the crayfish while crayfish debug is enabled.
+		renderCrayfishState = false
+		#Render estimated client-side crayfish attack ticks while crayfish debug is enabled.
+		renderCrayfishAttackTicks = false
+		#Render crayfish target info above the crayfish while crayfish debug is enabled.
+		renderCrayfishTargetInfo = false
+		#Developer-only: visually align a mounted player to the GeckoLib saddle bone and record seat samples.
+		calibrateCrayfishRiderSeat = false

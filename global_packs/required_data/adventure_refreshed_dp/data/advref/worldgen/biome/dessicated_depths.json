@@ -1,0 +1,103 @@
+{
+    "carvers": {
+        "air": [
+            "darkerdepths:duskrock_carver",
+            "minecraft:cave",
+            "minecraft:cave_extra_underground",
+            "minecraft:canyon"
+        ]
+    },
+    "downfall": 0.5,
+    "effects": {
+        "fog_color": -13098726,
+        "grass_color": 11976546,
+        "mood_sound": {
+            "block_search_extent": 8,
+            "offset": 2.0,
+            "sound": "minecraft:ambient.cave",
+            "tick_delay": 6000
+        },
+        "music": {
+            "max_delay": 24000,
+            "min_delay": 12000,
+            "replace_current_music": false,
+            "sound": "minecraft:music.overworld.dripstone_caves"
+        },
+        "sky_color": 8103167,
+        "water_color": 4169409,
+        "water_fog_color": 341062
+    },
+    "features": [
+        [
+            "darkerdepths:arid_boulder"
+        ],
+        [
+            "minecraft:lake_lava_underground"
+        ],
+        [
+            "minecraft:amethyst_geode"
+        ],
+        [],
+        [],
+        [
+            "darkerdepths:catacombs_lava_lining"
+        ],
+        [
+            "advref:coal",
+            "advref:copper",
+            "advref:iron",
+            "advref:gold",
+            "advref:lapis",
+            "advref:redstone",
+            "minecraft:underwater_magma"
+        ],
+        [
+            // "minecraft:dripstone_cluster",
+            // "minecraft:pointed_dripstone",
+            "darkerdepths:arid_vegetation",
+            "advref:amber_floor_crystals",
+            "advref:amber_ceiling_crystals"
+        ],
+        [
+            "minecraft:freeze_top_layer"
+        ]
+    ],
+    "has_precipitation": false,
+    "spawn_costs": {},
+    "spawners": {
+        "ambient": [],
+        "axolotls": [],
+        "creature": [],
+        "misc": [],
+        "monster": [
+            {
+                "type": "minecraft:husk",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 80
+            },
+            {
+                "type": "minecraft:spider",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 80
+            },
+            {
+                "type": "hominid:famished",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 120
+            },
+            {
+                "type": "hominid:fossilized",
+                "maxCount": 4,
+                "minCount": 2,
+                "weight": 10
+            }
+        ],
+        "underground_water_creature": [],
+        "water_ambient": [],
+        "water_creature": []
+    },
+    "temperature": 0.5
+}

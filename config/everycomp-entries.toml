@@ -73,6 +73,9 @@
 			lemon = true
 			fruiting_lemon = true
 
+		[types.leaves_type.galosphere]
+			opal = true
+
 		[types.cake.bountifulfares]
 			coconut_cake = true
 			cocoa_cake = true

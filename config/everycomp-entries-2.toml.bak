@@ -96,6 +96,34 @@
 		[types.lantern.darkerdepths]
 			glowshroom_lantern = true
 
+		[types.stone_type.bountifulfares]
+			feldspar = true
+
+		[types.stone_type.creaturefeature]
+			carapace = true
+			solar = true
+
+		[types.stone_type.darkerdepths]
+			aridrock = true
+			duskrock = true
+			darkslate = true
+			grimestone = true
+
+		[types.stone_type.nomansland]
+			silt = true
+			siltstone = true
+
+		[types.stone_type.quark]
+			soul_sandstone = true
+			limestone = true
+			jasper = true
+			shale = true
+			myalite = true
+			permafrost = true
+
+		[types.stone_type.spelunkery]
+			nephrite = true
+
 		[entries.wood_type.another_furniture]
 			drawer = true
 			table = true

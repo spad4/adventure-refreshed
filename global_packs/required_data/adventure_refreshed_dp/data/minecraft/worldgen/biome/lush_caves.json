@@ -43,12 +43,12 @@
         [],
         [],
         [
-            "advref:ores/jasper_coal_lower",
-            "advref:ores/jasper_copper",
-            "advref:ores/jasper_iron_small",
-            "advref:ores/jasper_gold",
-            "advref:ores/jasper_lapis",
-            "advref:ores/jasper_redstone",
+            "advref:coal",
+            "advref:copper",
+            "advref:iron",
+            "advref:gold",
+            "advref:lapis",
+            "advref:redstone",
             "minecraft:underwater_magma",
             "minecraft:ore_clay"
         ],

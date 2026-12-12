@@ -1,0 +1,12 @@
+{
+    "type": "lithostitched:replace_partially",
+    "dimension": "minecraft:overworld",
+    "targets": "#advref:galosphere_caves",
+    "region": "lithostitched:overworld",
+    "replacement": "nomansland:caves",
+    "parameters": {
+        "y": {
+            "min_inclusive": 0
+        }
+    }
+}

@@ -485,6 +485,9 @@
     "rottencreatures:frozen_rotten_flesh",
     "verdant:conk_fungus",
     "darkerdepths:rope",
-    "farmersdelight:walnut_cabinet"
+    "nomansland:walnut_cabinet",
+    "verdant:button_mushroom",
+    "verdant:crimini",
+    "verdant:conk_fungus_block"
   ]
 }

@@ -1,0 +1,29 @@
+{
+  "type": "galosphere:crystal_spike",
+  "config": {
+    "cluster_state": {
+      "Name": "darkerdepths:amber_cluster",
+      "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+      }
+    },
+    "crystal_direction": "ceiling",
+    "crystal_state": {
+      "Name": "darkerdepths:amber_block"
+    },
+    "glinted_cluster": {
+      "Name": "darkerdepths:amber_cluster",
+      "Properties": {
+        "facing": "up",
+        "waterlogged": "false"
+      }
+    },
+    "glinted_cluster_chance": 0.0,
+    "xz_radius": {
+      "type": "minecraft:uniform",
+      "max_inclusive": 3,
+      "min_inclusive": 1
+    }
+  }
+}

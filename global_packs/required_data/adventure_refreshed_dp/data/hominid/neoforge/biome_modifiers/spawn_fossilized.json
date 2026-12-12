@@ -1,0 +1,10 @@
+{
+    "type": "neoforge:add_spawns",
+    "biomes": [],
+    "spawners": {
+        "type": "hominid:fossilized",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 25
+    }
+}

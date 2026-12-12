@@ -1,0 +1,17 @@
+[accessibility]
+	#Enable a short, subtle camera shake near a crab SMASH impact. Does not change aim or gameplay.
+	crabSmashCameraShake = true
+
+[visuals]
+	#Adapt crab legs to nearby ground, up to 2 blocks down and 1 up. Visual only; no body tilt or combat changes.
+	crabDynamicLegs = true
+
+[camera]
+	#Rear F5 camera distance while riding a crayfish, in blocks. Other mods' camera offsets are preserved.
+	# Default: 6.0
+	# Range: 1.0 ~ 32.0
+	crayfishThirdPersonBackDistance = 6.0
+	#Front F5 camera distance while riding a crayfish, in blocks. Other mods' camera offsets are preserved.
+	# Default: 6.0
+	# Range: 1.0 ~ 32.0
+	crayfishThirdPersonFrontDistance = 6.0

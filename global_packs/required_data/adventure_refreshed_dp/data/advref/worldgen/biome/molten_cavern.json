@@ -85,9 +85,9 @@
         "misc": [],
         "monster": [
             {
-                "type": "rottencreatures:burned",
-                "maxCount": 4,
-                "minCount": 4,
+                "type": "hominid:incendiary",
+                "maxCount": 12,
+                "minCount": 8,
                 "weight": 100
             },
             {

@@ -86,4 +86,74 @@ StartupEvents.registry("block", (event) => {
         3,
         3,
     );
+
+    createOresForStone(
+        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
+        [
+            ["minecraft:coal_ores"],
+            ["minecraft:copper_ores"],
+            [
+                "minecraft:iron_ores",
+                "minecraft:needs_stone_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+            ],
+            [
+                "minecraft:gold_ores",
+                "minecraft:guarded_by_piglins",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            [
+                "minecraft:redstone_ores",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            ["minecraft:lapis_ores"],
+        ],
+        "chert",
+        3,
+        3,
+    );
+
+    createOresForStone(
+        ["coal", "copper", "iron", "gold", "redstone", "lapis"],
+        [
+            ["minecraft:coal_ores"],
+            ["minecraft:copper_ores"],
+            [
+                "minecraft:iron_ores",
+                "minecraft:needs_stone_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+            ],
+            [
+                "minecraft:gold_ores",
+                "minecraft:guarded_by_piglins",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            [
+                "minecraft:redstone_ores",
+                "nomansland:incorrect_for_ritual_tool",
+                "minecraft:needs_iron_tool",
+                "minecraft:incorrect_for_wooden_tool",
+                "minecraft:incorrect_for_gold_tool",
+                "minecraft:incorrect_for_stone_tool",
+            ],
+            ["minecraft:lapis_ores"],
+        ],
+        "limestone",
+        3,
+        3,
+    );
 });

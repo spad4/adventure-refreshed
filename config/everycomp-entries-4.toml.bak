@@ -87,6 +87,9 @@
 		[types.lantern.dungeonsdelight]
 			living_lantern = true
 
+		[types.lantern.supplementaries]
+			redstone_lantern = true
+
 		[entries.wood_type.another_furniture]
 			drawer = true
 			table = true

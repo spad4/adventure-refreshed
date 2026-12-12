@@ -23,6 +23,9 @@
 		[types.wood_type.culturaldelights]
 			beanstalk = true
 
+		[types.wood_type.darkerdepths]
+			petrified = true
+
 		[types.leaves_type.nomansland]
 			autumnal_oak = true
 			frosted = true
@@ -89,6 +92,9 @@
 
 		[types.lantern.supplementaries]
 			redstone_lantern = true
+
+		[types.lantern.darkerdepths]
+			glowshroom_lantern = true
 
 		[entries.wood_type.another_furniture]
 			drawer = true
